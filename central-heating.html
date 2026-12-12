@@ -1,0 +1,968 @@
+﻿<?php require_once 'admin/config.php'; ?>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central Heating | LVP Renewables</title>
+    <link rel="canonical" href="https://www.lvprenewables.ie/central-heating">
+    <meta name="description"
+        content="Central heating control systems Dublin help to power up every home seamlessly! For all your central heating needs based on solar power we recommend the solar block.">
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Central Heating | LVP Renewables">
+    <meta property="og:description"
+        content="Central heating control systems Dublin help to power up every home seamlessly! For all your central heating needs based on solar power we recommend the solar block.">
+    <meta property="og:image"
+        content="https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777529413/LVP/img-irish_solar_home_real.jpg">
+    <meta property="og:url" content="https://www.lvprenewables.ie/central-heating">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LVP Renewables">
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Central Heating | LVP Renewables">
+    <meta name="twitter:description"
+        content="Central heating control systems Dublin help to power up every home seamlessly! For all your central heating needs based on solar power we recommend the solar block.">
+    <meta name="twitter:image"
+        content="https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777529413/LVP/img-irish_solar_home_real.jpg">
+
+    <!-- Local SEO Geo Tags -->
+    <meta name="geo.region" content="IE-D" />
+    <meta name="geo.placename" content="Finglas, Dublin 11" />
+    <meta name="geo.position" content="53.4026;-6.3204" />
+    <meta name="ICBM" content="53.4026, -6.3204" />
+
+    <!-- Author Tag -->
+    <meta name="author" content="LVP Renewables">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <!-- Preconnect & Preload for PageSpeed Optimization -->
+    <link rel="preconnect" href="https://res.cloudinary.com">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css?v=<?php echo filemtime('assets/css/styles.css'); ?>">
+    <link rel="stylesheet" href="assets/css/responsive.css?v=<?php echo filemtime('assets/css/responsive.css'); ?>">
+    <style>
+        /* Page Specific Styles */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777529393/LVP/img-central-heating-solar-block.png');
+            background-size: cover;
+            background-position: center;
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            margin-bottom: 0;
+            position: relative;
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .page-header-content h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .page-header-content p {
+            font-size: 1.3rem;
+            margin: 0 auto;
+            opacity: 0.9;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .content-section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .intro-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--gray-text);
+            margin-bottom: 60px;
+            text-align: center;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .intro-text strong {
+            color: var(--lime);
+        }
+
+        .layout-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        @media (max-width: 900px) {
+            .layout-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .text-content h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .text-content p {
+            font-size: 1.1rem;
+            color: var(--gray-text);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .image-content img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefits-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 30px 0;
+        }
+
+        .benefits-list li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: var(--gray-text);
+            line-height: 1.6;
+        }
+
+        .benefits-list li i {
+            position: absolute;
+            left: 0;
+            top: 5px;
+            color: var(--lime);
+            font-size: 1.2rem;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .feature-card {
+            background: #f9f9f9;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            z-index: 1;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: var(--lime);
+            transition: 0.4s ease;
+            z-index: -1;
+            border-radius: 20px;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(236, 94, 42, 0.15);
+        }
+
+        .feature-card:hover::before {
+            height: 100%;
+        }
+
+        .feature-card:hover h3,
+        .feature-card:hover p,
+        .feature-card:hover .feature-icon i {
+            color: var(--white);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(236, 94, 42, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .feature-icon i {
+            font-size: 2rem;
+            color: var(--lime);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card p {
+            color: var(--gray-text);
+            line-height: 1.6;
+            margin: 0;
+            transition: all 0.3s ease;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #1a1a1a, #0A0A0A);
+            border-radius: 24px;
+            padding: 60px 40px;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 80px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(236, 94, 42, 0.15), transparent 70%);
+            border-radius: 50%;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-box h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .cta-box p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #ccc;
+        }
+
+        .cta-actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .conservation-box {
+            background: #ec5e2a;
+            border-radius: 20px;
+            padding: 40px;
+            color: white;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            box-shadow: 0 15px 40px rgba(236, 94, 42, 0.3);
+        }
+
+        .con-icon {
+            flex: 0 0 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .con-text {
+            flex: 1;
+        }
+
+        .con-text h3 {
+            color: white;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+
+        .con-text p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            line-height: 1.6;
+            margin: 0;
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Solar Central Heating Integration",
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "LVP Renewables"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Ireland"
+      },
+      "description": "Integrate solar energy with your central heating system to drastically lower your carbon footprint and heating bills."
+    }
+    </script>
+
+    <!-- Start New FAQ Schema -->
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "How can central heating solar panels improve my home's energy efficiency?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Central heating solar panels, particularly thermodynamic solar systems, offer a highly efficient method for heating homes and providing domestic hot water. They capture various renewable energy sources like the sun, wind, and rain, significantly reducing reliance on traditional energy sources and lowering energy consumption."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What is a 'solar block' in the context of central heating solar panels?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The 'solar block' is a key component of the Thermodynamic Solar System recommended for central heating. It includes a low-consumption compressor, a heat exchanger, and an expansion component, all working together to efficiently provide heating and hot water for your home."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What are the main components of a central heating solar panel system?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A typical system includes a low-consumption compressor to move liquid, a heat exchanger to disperse heat into water for domestic use or a closed heating circuit, and an expansion component to manage boiling temperatures for continuous heat capture."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I control my central heating solar panel system remotely?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Many modern central heating solar panel systems come with smart controls, allowing you the flexibility to adjust temperatures and monitor your heating systems conveniently from smartphone applications."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is the installation of central heating solar panels complicated or time-consuming?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Modern central heating solar panel systems are designed for easy and fast installation, making them ideal for both new constructions and retrofits. Installation can often be completed in less than a day with minimal disruption."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How can I determine if central heating solar panels are suitable for my home?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A quick call to LVP Renewables can help ascertain the suitability of thermodynamic technology for your home. They can provide a consultation to assess your specific needs and recommend the best solution."
+            }
+        }
+    ]
+}
+    </script>
+    <!-- End New FAQ Schema -->
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+</head>
+
+<body>
+
+    <!-- Premium Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <!-- Left: Contact -->
+            <div class="top-bar-left">
+                <div class="contact-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Call Us: <strong>(01) 8643838</strong></span>
+                </div>
+            </div>
+
+            <!-- Right: Actions -->
+            <div class="top-bar-right">
+                <!-- Socials -->
+                <div class="social-icons-top">
+                    <a href="https://www.facebook.com/LVPRenewables"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.linkedin.com/company/lvp-renewables-ltd/"><i
+                            class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/lvp_renewables/"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/353879631715"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+
+                <div class="top-sep"></div>
+
+                <!-- Buttons -->
+                <div class="top-btn-group">
+                    <a href="brochures" class="top-btn btn-glass-dl">
+                        <i class="fa-solid fa-file-arrow-down"></i> Brochure
+                    </a>
+                    <a href="solar-panel-financing" class="top-btn btn-gradient-fin">
+                        Apply Finance
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar scanned-mark">
+        <div class="logo">
+            <a href="https://www.lvprenewables.ie">
+                <img src="https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777448378/LVP/lvp_logo_tai2ku.png"
+                    alt="LVP Renewables">
+            </a>
+        </div>
+        <div class="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <ul class="nav-links">
+            <!-- Mobile Header inside Drawer -->
+            <li class="mobile-only mobile-nav-header">
+                <div class="header-content">
+                    <a href="https://www.lvprenewables.ie">
+                        <img src="https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777448378/LVP/lvp_logo_tai2ku.png"
+                            alt="LVP Logo" class="mobile-drawer-logo">
+                    </a>
+                    <div class="close-menu-btn"><i class="fa-solid fa-xmark"></i></div>
+                </div>
+            </li>
+            <li><a href="https://www.lvprenewables.ie">Home</a></li>
+            <li class="dropdown">
+                <a href="#">About Us <i class="fa-solid fa-chevron-down dropdown-icon"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="why-us">Why Us?</a></li>
+                    <li><a href="our-company">Our Company</a></li>
+                    <li><a href="how-we-work">How We Work</a></li>
+                    <li><a href="gallery">Gallery</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="our-products" class="active">Our Products <i
+                        class="fa-solid fa-chevron-down dropdown-icon"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="hot-water">Hot Water</a></li>
+                    <li><a href="thermodynamic-solar-panels">Thermodynamic Solar Panels</a></li>
+                    <li><a href="domestic-pv">Domestic PV</a></li>
+                    <li><a href="photovoltaic-pv-panels">Photovoltaic &ndash; PV Panels</a></li>
+                    <li><a href="central-heating" class="active">Central Heating</a></li>
+                    <li><a href="battery-storage">Battery Storage</a></li>
+                    <li><a href="car-charger">Zappi Car Charger</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#">Grants <i class="fa-solid fa-chevron-down dropdown-icon"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="residential-solar-pv-grant">Residential Solar PV Grant</a></li>
+                    <li><a href="tams-3-grants">TAMS 3 Grants</a></li>
+                    <li><a href="residential-case-studies">Residential Case Studies</a></li>
+                    <li><a href="non-domestic-microgen-grant">Non- Domestic Microgen Grant</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#">Commercial <i class="fa-solid fa-chevron-down dropdown-icon"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="commercial-solar-pv-panels">Commercial PV</a></li>
+                    <li><a href="generate-hot-water">Generate Hot Water</a></li>
+                    <li><a href="commercial-case-studies">Commercial Case Studies</a></li>
+                </ul>
+            </li>
+            <li><a href="blog">Blogs</a></li>
+            <li><a href="contact">Contact Us</a></li> <!-- Mobile Extras -->
+            <li class="mobile-only custom-mobile-item">
+                <a href="tel:018643838" class="mobile-phone"><i class="fa-solid fa-phone"></i> (01) 8643838</a>
+            </li>
+            <li class="mobile-only custom-mobile-item">
+                <div class="mobile-btn-group" style="flex-direction: column;">
+                    <!-- Brochure -->
+                    <a href="brochures" class="top-btn btn-glass-dl">
+                        <i class="fa-solid fa-file-arrow-down"></i> Brochure
+                    </a>
+                    <!-- Get a Quote (High Priority) -->
+                    <a href="get-quote" class="mobile-quote-btn pulse-animation" style="margin: 10px 0;">
+                        <i class="fa-solid fa-file-invoice-dollar"></i> Get a Quote
+                    </a>
+                    <!-- Finance -->
+                    <a href="solar-panel-financing" class="top-btn btn-gradient-fin">
+                        Apply for finance
+                    </a>
+                </div>
+            </li>
+        </ul>
+        <a href="get-quote" class="contact-btn">Get a Quote</i></a>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="page-header-content">
+            <h1>Central Heating</h1>
+            <p>Control systems to help power up every home seamlessly!</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="content-section">
+
+        <!-- Introduction -->
+        <div class="intro-text">
+            <p>
+                For all your central heating needs based on solar power we recommend the <strong>solar block</strong>.
+                This unit of the Thermodynamic Solar System is a highly efficient method of providing an economic
+                solution to heating housing, allowing our system to obtain high performance and acquisition of an
+                efficient heating source.
+            </p>
+        </div>
+
+        <div class="layout-grid">
+            <div class="text-content">
+                <h2>The Solar Block Components</h2>
+                <p>The main components of the central heating control systems include:</p>
+                <ul class="benefits-list">
+                    <li><i class="fa-solid fa-check"></i> <strong>Low consumption compressor</strong>, which is
+                        accountable for the movement of the liquid throughout the system.</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>Heat exchanger</strong> that disperses heat into the
+                        water for consumption (Domestic Hot Water) or a closed heating circuit (Central Heating).</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>Expansion component</strong> that condenses the
+                        boiling temperature from approximately -30°C so that it can go back to the thermodynamic solar
+                        panels and capture heat again.</li>
+                    <li><i class="fa-solid fa-check"></i> works with underfloor heating, radiators, convector fans, or
+                        fan coils.</li>
+                </ul>
+            </div>
+            <div class="image-content">
+                <img src="https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777447815/LVP/Central-Heating-Solar-Block_h4pxcx.png"
+                    alt="Central Heating Solar Block">
+            </div>
+        </div>
+
+        <div style="margin-bottom: 60px; text-align: center; max-width: 900px; margin-left: auto; margin-right: auto;">
+            <p style="font-size: 1.15rem; line-height: 1.8; color: var(--gray-text); margin-bottom: 20px;">
+                Thanks to the possibility to capture various renewable energy sources like the sun, wind and rain, the
+                thermodynamic solar systems present themselves as the solution that helps reduce energy consumption
+                without greenhouse gas emissions providing great benefits for the environment.
+            </p>
+            <p style="font-size: 1.15rem; line-height: 1.8; color: var(--gray-text);">
+                A single system can ensure the central heating and domestic hot water production house providing
+                absolute comfort in both applications.
+            </p>
+        </div>
+
+        <!-- Features Grid -->
+        <h2 style="font-size: 2.5rem; text-align: center; margin-bottom: 40px; color: var(--dark);">Major Benefits</h2>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-temperature-arrow-down"></i></div>
+                <h3>Efficient Heating</h3>
+                <p>Guarantee of heating water even in the coldest temperatures without freezing up.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-house-chimney-crack"></i></div>
+                <h3>All-In-One Solution</h3>
+                <p>Possibility of joining all house heating equipment into just one heating solution.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-leaf"></i></div>
+                <h3>Environmentally Friendly</h3>
+                <p>Central heating without chimneys and burnt gases, totally respectful of the environment.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-hammer"></i></div>
+                <h3>Easy Installation</h3>
+                <p>Simple and fast installation process, ideal for both new buildings and retrofits.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                <h3>Low Maintenance</h3>
+                <p>Non-existent programmed maintenance and entirely free of defrost cycles.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                <h3>Smart Controls</h3>
+                <p>Flexibility to adjust the temperature and monitor heating systems from smartphone apps.</p>
+            </div>
+        </div>
+
+        <div class="layout-grid" style="margin-bottom: 80px;">
+            <div class="text-content">
+                <h2>Why Upgrade Your System?</h2>
+                <p>The problem with keeping your old central heating control systems is that while they may still work,
+                    they are costing you hundreds of dollars a year in energy usage. The majority of our customers who
+                    make the switch to solar power aren't doing it because their current appliances broke down. They are
+                    doing it because they know how much their energy bill has gone up and it will only continue to rise.
+                </p>
+                <p>Keeping your home or business warm isn't something you can opt out of. Bulky panels that were hard to
+                    install, expensive and rarely worked the right way have been replaced with new technology. Now,
+                    installation can be done in less than a day and you will see a major improvement in the efficiency
+                    of the technology.</p>
+                <p>We take away the guesswork and give you the real facts that you need to know. Call us today to learn
+                    more!</p>
+            </div>
+            <div class="text-content"
+                style="background: #f4f4f4; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0-0,0.05);">
+                <h3 style="font-size: 1.8rem; margin-bottom: 20px; color: var(--dark);">Reasons to Shop With Us</h3>
+                <ul class="benefits-list">
+                    <li><i class="fa-solid fa-bolt"></i> <strong>Technology is greatly improved:</strong> Technology
+                        relies on solar radiation to work and you can enjoy plenty of heat for days, even if the weather
+                        isn't ideal.</li>
+                    <li><i class="fa-solid fa-layer-group"></i> <strong>More options:</strong> Rather than buying one
+                        unit that may or may not work for the entire house, you can pick and choose what you want
+                        specifically.</li>
+                    <li><i class="fa-solid fa-piggy-bank"></i> <strong>More affordable:</strong> For prices that are
+                        very competitive with standard appliances, you can save hundreds of dollars a year in energy
+                        usage.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="cta-box">
+            <div class="cta-content">
+                <h2>Is this technology suitable for you?</h2>
+                <p>A quick call to LVP can ascertain the suitability of thermodynamic technology for your home or
+                    enterprise.</p>
+                <div class="cta-actions">
+                    <a href="tel:018643838" class="btn-primary" style="margin-right: 15px; color: var(--dark);"><i
+                            class="fa-solid fa-phone"></i> (01) 864 3838</a>
+                    <a href="contact" class="btn-primary"
+                        style="background: transparent; border: 2px solid white; color: white;"><i
+                            class="fa-solid fa-envelope"></i> Contact Us</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conservation Note -->
+        <div class="conservation-box">
+            <div class="con-icon">
+                <i class="fa-solid fa-tree"></i>
+            </div>
+            <div class="con-text">
+                <h3>One Installation = One Tree</h3>
+                <p>As part of the conservation plan of LVP Renewables, we plant a tree for every solar system we sell.
+                    This is our way of offsetting any carbon footprint created by our team visiting your home when we
+                    survey and install a solar system.</p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- Start New Visible FAQ Section -->
+    <section class="section-padding bg-light" style="background-color: #f8f9fa; padding: 60px 0;">
+        <div class="container">
+            <div class="section-header text-center" style="margin-bottom: 40px;">
+                <h2 style="font-size: 2.5rem; font-weight: 700; color: #333; margin-bottom: 10px;">Frequently Asked
+                    Questions</h2>
+            </div>
+            <div class="faq-grid" style="max-width: 800px; margin: 0 auto; display: grid; gap: 20px;">
+
+                <div class="faq-item card-white"
+                    style="padding: 25px; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); border: 1px solid rgba(0, 0, 0, 0.05); background: #ffffff;">
+                    <div class="faq-question"
+                        style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.1rem; color: #222;">
+                        How can central heating solar panels improve my home&#039;s energy efficiency?
+                        <i class="fa-solid fa-plus faq-icon"
+                            style="color: var(--lime); transition: transform 0.3s ease;"></i>
+                    </div>
+                    <div class="faq-answer"
+                        style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; margin-top: 0; color: #666; line-height: 1.6;">
+                        <p style="padding-top: 15px; margin: 0;">Central heating solar panels, particularly
+                            thermodynamic solar systems, offer a highly efficient method for heating homes and providing
+                            domestic hot water. They capture various renewable energy sources like the sun, wind, and
+                            rain, significantly reducing reliance on traditional energy sources and lowering energy
+                            consumption.</p>
+                    </div>
+                </div>
+                <div class="faq-item card-white"
+                    style="padding: 25px; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); border: 1px solid rgba(0, 0, 0, 0.05); background: #ffffff;">
+                    <div class="faq-question"
+                        style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.1rem; color: #222;">
+                        What is a &#039;solar block&#039; in the context of central heating solar panels?
+                        <i class="fa-solid fa-plus faq-icon"
+                            style="color: var(--lime); transition: transform 0.3s ease;"></i>
+                    </div>
+                    <div class="faq-answer"
+                        style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; margin-top: 0; color: #666; line-height: 1.6;">
+                        <p style="padding-top: 15px; margin: 0;">The &#039;solar block&#039; is a key component of the
+                            Thermodynamic Solar System recommended for central heating. It includes a low-consumption
+                            compressor, a heat exchanger, and an expansion component, all working together to
+                            efficiently provide heating and hot water for your home.</p>
+                    </div>
+                </div>
+                <div class="faq-item card-white"
+                    style="padding: 25px; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); border: 1px solid rgba(0, 0, 0, 0.05); background: #ffffff;">
+                    <div class="faq-question"
+                        style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.1rem; color: #222;">
+                        What are the main components of a central heating solar panel system?
+                        <i class="fa-solid fa-plus faq-icon"
+                            style="color: var(--lime); transition: transform 0.3s ease;"></i>
+                    </div>
+                    <div class="faq-answer"
+                        style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; margin-top: 0; color: #666; line-height: 1.6;">
+                        <p style="padding-top: 15px; margin: 0;">A typical system includes a low-consumption compressor
+                            to move liquid, a heat exchanger to disperse heat into water for domestic use or a closed
+                            heating circuit, and an expansion component to manage boiling temperatures for continuous
+                            heat capture.</p>
+                    </div>
+                </div>
+                <div class="faq-item card-white"
+                    style="padding: 25px; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); border: 1px solid rgba(0, 0, 0, 0.05); background: #ffffff;">
+                    <div class="faq-question"
+                        style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.1rem; color: #222;">
+                        Can I control my central heating solar panel system remotely?
+                        <i class="fa-solid fa-plus faq-icon"
+                            style="color: var(--lime); transition: transform 0.3s ease;"></i>
+                    </div>
+                    <div class="faq-answer"
+                        style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; margin-top: 0; color: #666; line-height: 1.6;">
+                        <p style="padding-top: 15px; margin: 0;">Many modern central heating <a href="residential-solar-pv-grant" style="text-decoration: underline;"> solar panel systems </a>come
+                            with smart controls, allowing you the flexibility to adjust temperatures and monitor your
+                            heating systems conveniently from smartphone applications.</p>
+                    </div>
+                </div>
+                <div class="faq-item card-white"
+                    style="padding: 25px; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); border: 1px solid rgba(0, 0, 0, 0.05); background: #ffffff;">
+                    <div class="faq-question"
+                        style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.1rem; color: #222;">
+                        Is the installation of central heating solar panels complicated or time-consuming?
+                        <i class="fa-solid fa-plus faq-icon"
+                            style="color: var(--lime); transition: transform 0.3s ease;"></i>
+                    </div>
+                    <div class="faq-answer"
+                        style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; margin-top: 0; color: #666; line-height: 1.6;">
+                        <p style="padding-top: 15px; margin: 0;">Modern central heating solar panel systems are designed
+                            for easy and fast installation, making them ideal for both new constructions and retrofits.
+                            Installation can often be completed in less than a day with minimal disruption.</p>
+                    </div>
+                </div>
+                <div class="faq-item card-white"
+                    style="padding: 25px; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); border: 1px solid rgba(0, 0, 0, 0.05); background: #ffffff;">
+                    <div class="faq-question"
+                        style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.1rem; color: #222;">
+                        How can I determine if central heating solar panels are suitable for my home?
+                        <i class="fa-solid fa-plus faq-icon"
+                            style="color: var(--lime); transition: transform 0.3s ease;"></i>
+                    </div>
+                    <div class="faq-answer"
+                        style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; margin-top: 0; color: #666; line-height: 1.6;">
+                        <p style="padding-top: 15px; margin: 0;">A quick call to LVP Renewables can help ascertain the
+                            suitability of thermodynamic technology for your home. They can provide a consultation to
+                            assess your specific needs and recommend the best solution.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+            if (typeof window.newFaqInit === "undefined") {
+                window.newFaqInit = true;
+                document.addEventListener("DOMContentLoaded", function () {
+                    document.querySelectorAll(".faq-item").forEach(item => {
+                        let answer = item.querySelector(".faq-answer");
+                        let p = null;
+                        if (!answer) {
+                            p = item.querySelector("p");
+                            if (p) {
+                                answer = document.createElement("div");
+                                answer.className = "faq-answer";
+                                answer.style.maxHeight = "0px";
+                                answer.style.overflow = "hidden";
+                                answer.style.transition = "max-height 0.3s ease-out, opacity 0.3s ease-out";
+                                answer.style.marginTop = "0";
+                                p.parentNode.insertBefore(answer, p);
+                                answer.appendChild(p);
+                                p.style.display = "block";
+                                p.style.paddingTop = "15px";
+                            }
+                        } else {
+                            answer.style.transition = "max-height 0.3s ease-out, opacity 0.3s ease-out";
+                        }
+                        
+                        let icon = item.querySelector(".faq-icon") || item.querySelector(".fa-chevron-down") || item.querySelector(".fa-plus") || item.querySelector("i");
+                        if (icon && !icon.classList.contains("faq-icon")) {
+                            icon.classList.add("faq-icon");
+                        }
+
+                        item.addEventListener("click", () => {
+                            if (!answer) return;
+                            const isClosed = !answer.style.maxHeight || answer.style.maxHeight === "0px" || answer.style.maxHeight === "0";
+
+                            const parentGrid = item.closest(".faq-grid") || document;
+                            parentGrid.querySelectorAll(".faq-answer").forEach(a => {
+                                a.style.maxHeight = "0px";
+                                a.style.opacity = "0"; // hide securely
+                            });
+                            parentGrid.querySelectorAll(".faq-icon").forEach(i => {
+                                i.classList.remove("fa-minus");
+                                i.classList.add("fa-plus");
+                                i.style.transform = "rotate(0deg)";
+                            });
+
+                            if (isClosed) {
+                                answer.style.display = "block";
+                                answer.style.visibility = "visible";
+                                answer.style.opacity = "1";
+                                answer.style.maxHeight = answer.scrollHeight + 40 + "px";
+                                if (icon) {
+                                    icon.classList.remove("fa-plus");
+                                    icon.classList.add("fa-minus");
+                                    icon.style.transform = "rotate(180deg)";
+                                }
+                            }
+                        });
+                    });
+                });
+            }
+        </script>
+    </section>
+    <!-- End New Visible FAQ Section -->
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <!-- Col 1: Logo & About -->
+            <div class="footer-col footer-logo-col">
+                <a href="https://www.lvprenewables.ie">
+                    <img src="https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777448361/LVP/logo-2009_jmfebc.png"
+                        alt="LVP Renewables" style="height: 80px;">
+                </a>
+                <p>Empowering Ireland with sustainable energy solutions since 1974. We specialize in cutting-edge solar
+                    technologies, ensuring energy independence and a greener future for every home. Join the renewable
+                    revolution today and experience the difference with our expert team.
+                </p>
+            </div>
+
+            <!-- Col 2: Contact Info -->
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="contact-info-list">
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>LVP Renewables, Unit D2, North City Business Park, Finglas, Dublin 11. Eircode
+                            D11X497</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+353 (0)1 8643838</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>info@lvprenewables.ie</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Quick Links -->
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links-list">
+                    <li><a href="index.php">Home</a></li>
+                    <li><a href="our-products">Our Products</a></li>
+                    <li><a href="contact">Contact Us</a></li>
+                    <li><a href="terms-and-conditions">Terms and Conditions</a></li>
+                    <li><a href="privacy-policy">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Our Solutions-->
+            <div class="footer-col">
+                <h4>Our Solutions</h4>
+                <ul class="footer-links-list">
+                    <li><a href="residential-solar-pv-grant">Residential Solar</a></li>
+                    <li><a href="commercial-solar-pv-panels">Commercial Solar</a></li>
+                    <li><a href="solar-hot-water-panels">Thermodynamic Hot Water</a></li>
+                    <li><a href="solar-panel-financing">Solar Financing</a></li>
+                    <li><a href="solar-panels-for-home-cost-price-ireland">Solar Panel Prices</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 LVP Renewables Ltd. All Rights Reserved. | <a
+                    href="https://www.linkedin.com/in/jaydipbhalani-jd-seo-infotech/" target="_blank"
+                    rel="noopener noreferrer">Maintained by JD SEO Infotech</a></p>
+            <div class="footer-socials">x
+                <a href="https://www.facebook.com/LVPRenewables" class="social-icon"><i
+                        class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://www.linkedin.com/company/lvp-renewables-ltd/" class="social-icon"><i
+                        class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/lvp_renewables/" class="social-icon"><i
+                        class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/353879631715" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="assets/js/script.js?v=<?php echo filemtime('assets/js/script.js'); ?>" defer></script>
+
+
+</body>
+
+</html>

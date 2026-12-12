@@ -1,0 +1,704 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Company - LVP Renewables</title>
+    <link rel="canonical" href="https://www.lvprenewables.ie/our-company">
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Our Company - LVP Renewables">
+    <meta property="og:description" content="LVP Renewables installs high-performance solar panels across Ireland.">
+    <meta property="og:image"
+        content="https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777529413/LVP/img-irish_solar_home_real.jpg">
+    <meta property="og:url" content="https://www.lvprenewables.ie/our-company">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LVP Renewables">
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Our Company - LVP Renewables">
+    <meta name="twitter:description" content="LVP Renewables installs high-performance solar panels across Ireland.">
+    <meta name="twitter:image"
+        content="https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777529413/LVP/img-irish_solar_home_real.jpg">
+
+    <!-- Local SEO Geo Tags -->
+    <meta name="geo.region" content="IE-D" />
+    <meta name="geo.placename" content="Finglas, Dublin 11" />
+    <meta name="geo.position" content="53.4026;-6.3204" />
+    <meta name="ICBM" content="53.4026, -6.3204" />
+
+    <!-- Author Tag -->
+    <meta name="author" content="LVP Renewables">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <!-- Preconnect & Preload for PageSpeed Optimization -->
+    <link rel="preconnect" href="https://res.cloudinary.com">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css?v=<?php echo filemtime('assets/css/styles.css'); ?>">
+    <link rel="stylesheet" href="assets/css/responsive.css?v=<?php echo filemtime('assets/css/responsive.css'); ?>">
+    <style>
+        /* Page Specific Styles */
+        :root {
+            --primary: #ec5e2a;
+            --secondary: #3498db;
+            --dark: #1a1a1a;
+            --light: #f8f9fa;
+        }
+
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777529511/LVP/img-office-7.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50px;
+            background: linear-gradient(to top, #fff, transparent);
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .page-header p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content-section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Mission & Vision Cards */
+        .mv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 100px;
+            margin-top: -60px;
+            /* Overlap header */
+            position: relative;
+            z-index: 2;
+        }
+
+        .mv-card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mv-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary);
+        }
+
+        .mv-card:nth-child(2)::before {
+            background: var(--secondary);
+        }
+
+        .mv-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .mv-icon {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            display: inline-block;
+            padding: 20px;
+            border-radius: 50%;
+            background: rgba(236, 94, 42, 0.1);
+            color: var(--primary);
+        }
+
+        .mv-card:nth-child(2) .mv-icon {
+            background: rgba(52, 152, 219, 0.1);
+            color: var(--secondary);
+        }
+
+        .mv-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .mv-card p {
+            color: #666;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        /* Story Section (ZigZag) */
+        .story-block {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .story-block.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .story-text {
+            flex: 1;
+        }
+
+        .story-image {
+            flex: 1;
+        }
+
+        .story-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .story-image img:hover {
+            transform: scale(1.02);
+        }
+
+        .story-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            color: var(--dark);
+            position: relative;
+        }
+
+        .story-text h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            margin-top: 10px;
+            border-radius: 2px;
+        }
+
+        .story-text p {
+            margin-bottom: 20px;
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Blockquote */
+        .quote-box {
+            background: #fdfdfd;
+            border-left: 5px solid var(--primary);
+            padding: 40px;
+            margin: 40px 0;
+            position: relative;
+            border-radius: 0 20px 20px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .quote-box i {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            color: rgba(236, 94, 42, 0.2);
+        }
+
+        .quote-text {
+            font-size: 1.4rem;
+            font-style: italic;
+            color: #333;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+            padding-left: 20px;
+        }
+
+        .quote-author {
+            display: block;
+            margin-top: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            padding-left: 20px;
+        }
+
+        /* Did You Know Banner */
+        .dyk-banner {
+            background-color: #f0f7e6;
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .dyk-banner h3 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .dyk-banner p {
+            font-size: 1.1rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 900px) {
+            .mv-grid {
+                grid-template-columns: 1fr;
+                margin-top: 40px;
+            }
+
+            .story-block,
+            .story-block.reverse {
+                flex-direction: column;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      "name": "About LVP Renewables",
+      "description": "Learn about LVP Renewables, an SEAI approved installer dedicated to bringing affordable green energy to homes and businesses across Ireland since our founding."
+    }
+    </script>
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+</head>
+
+<body>
+
+    <!-- Premium Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <!-- Left: Contact -->
+            <div class="top-bar-left">
+                <div class="contact-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Call Us: <strong>(01) 8643838</strong></span>
+                </div>
+            </div>
+
+            <!-- Right: Actions -->
+            <div class="top-bar-right">
+                <!-- Socials -->
+                <div class="social-icons-top">
+                    <a href="https://www.facebook.com/LVPRenewables"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.linkedin.com/company/lvp-renewables-ltd/"><i
+                            class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/lvp_renewables/"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/353879631715"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+
+                <div class="top-sep"></div>
+
+                <!-- Buttons -->
+                <div class="top-btn-group">
+                    <a href="brochures" class="top-btn btn-glass-dl">
+                        <i class="fa-solid fa-file-arrow-down"></i> Brochure
+                    </a>
+                    <a href="solar-panel-financing" class="top-btn btn-gradient-fin">
+                        Apply Finance
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="https://www.lvprenewables.ie">
+                <img src="https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777448378/LVP/lvp_logo_tai2ku.png"
+                    alt="LVP Renewables">
+            </a>
+        </div>
+        <div class="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <ul class="nav-links">
+            <!-- Mobile Header inside Drawer -->
+            <li class="mobile-only mobile-nav-header">
+                <div class="header-content">
+                    <a href="https://www.lvprenewables.ie">
+                        <img src="https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777448378/LVP/lvp_logo_tai2ku.png"
+                            alt="LVP Logo" class="mobile-drawer-logo">
+                    </a>
+                    <div class="close-menu-btn"><i class="fa-solid fa-xmark"></i></div>
+                </div>
+            </li>
+            <li><a href="https://www.lvprenewables.ie" class="active">Home</a></li>
+            <li class="dropdown">
+                <a href="#">About Us <i class="fa-solid fa-chevron-down dropdown-icon"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="why-us">Why Us?</a></li>
+                    <li><a href="our-company">Our Company</a></li>
+                    <li><a href="how-we-work">How We Work</a></li>
+                    <li><a href="gallery">Gallery</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="our-products">Our Products <i class="fa-solid fa-chevron-down dropdown-icon"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="solar-hot-water-panels">Hot Water</a></li>
+
+                    <li class="dropdown-sub">
+                        <a href="thermodynamic-solar-panels" class="d-flex-between">
+                            <span>Thermodynamic Solar Panels</span>
+                            <i class="fa-solid fa-chevron-right dropdown-sub-icon"></i>
+                        </a>
+                        <ul class="dropdown-sub-menu">
+                            <li><a href="eco-unit">Eco Unit</a></li>
+                            <li><a href="solar-box-unit">Solar Box Unit</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="domestic-pv-solar-panels">Electricity Generation</a></li>
+                    <li class="dropdown-sub">
+                        <a href="photovoltaic-pv-panels" class="d-flex-between">
+                            <span>Photovoltaic &ndash; PV Panels</span>
+                            <i class="fa-solid fa-chevron-right dropdown-sub-icon"></i>
+                        </a>
+                        <ul class="dropdown-sub-menu">
+                            <li><a href="domestic-pv-solar-panels">Domestic PV</a></li>
+                            <li><a href="commercial-solar-pv-panels">Commercial PV</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- <li><a href="thermodynamic-solar-block">Thermodynamic Solar Block</a></li> -->
+                    <li><a href="battery-storage">Battery Storage</a></li>
+                    <li><a href="car-charger">Zappi Car Charger</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#">Grants <i class="fa-solid fa-chevron-down dropdown-icon"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="residential-solar-pv-grant">Residential Solar PV Grant</a></li>
+                    <li><a href="tams-3-grants">TAMS 3 Grants</a></li>
+                    <li><a href="non-domestic-microgen-grant">Non- Domestic Microgen Grant</a></li>
+                    <!--<li><a href="free-solar-panels-in-schools">Free Solar Panels in Schools</a></li>-->
+                </ul>
+            </li>
+
+
+            <li class="dropdown">
+                <a href="#">Residential<i class="fa-solid fa-chevron-down dropdown-icon"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="solar-hot-water-panels">Hot Water</a></li>
+
+                    <li class="dropdown-sub">
+                        <a href="thermodynamic-solar-panels" class="d-flex-between">
+                            <span>Thermodynamic Solar Panels</span>
+                            <i class="fa-solid fa-chevron-right dropdown-sub-icon"></i>
+                        </a>
+                        <ul class="dropdown-sub-menu">
+                            <li><a href="eco-solar-energy">Eco Unit</a></li>
+                            <li><a href="solar-box-unit">Solar Box Unit</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="domestic-pv-solar-panels">Electricity Generation</a></li>
+                    <li class="dropdown-sub">
+                        <a href="photovoltaic-pv-panels" class="d-flex-between">
+                            <span>Photovoltaic &ndash; PV Panels</span>
+                            <i class="fa-solid fa-chevron-right dropdown-sub-icon"></i>
+                        </a>
+                        <ul class="dropdown-sub-menu">
+                            <li><a href="domestic-pv-solar-panels">Domestic PV</a></li>
+                            <li><a href="commercial-solar-pv-panels">Commercial PV</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="residential-case-studies">Residential Case Studies</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#">Commercial <i class="fa-solid fa-chevron-down dropdown-icon"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="commercial-solar-pv-panels">Commercial PV</a></li>
+                    <li><a href="generate-hot-water">Generate Hot Water</a></li>
+                    <li><a href="commercial-case-studies">Commercial Case Studies</a></li>
+                </ul>
+            </li>
+            <li><a href="blog">Blogs</a></li>
+            <li><a href="contact">Contact Us</a></li>
+            <!-- Mobile Extras -->
+            <li class="mobile-only custom-mobile-item">
+                <a href="tel:018643838" class="mobile-phone"><i class="fa-solid fa-phone"></i> (01) 8643838</a>
+            </li>
+            <li class="mobile-only custom-mobile-item">
+                <div class="mobile-btn-group" style="flex-direction: column;">
+                    <!-- Brochure -->
+                    <a href="brochures" class="top-btn btn-glass-dl">
+                        <i class="fa-solid fa-file-arrow-down"></i> Brochure
+                    </a>
+                    <!-- Get a Quote (High Priority) -->
+                    <a href="get-quote" class="mobile-quote-btn pulse-animation" style="margin: 10px 0;">
+                        <i class="fa-solid fa-file-invoice-dollar"></i> Get a Quote
+                    </a>
+                    <!-- Finance -->
+                    <a href="solar-panel-financing" class="top-btn btn-gradient-fin">
+                        Apply for finance
+                    </a>
+                </div>
+            </li>
+        </ul>
+        <a href="get-quote" class="contact-btn">Get a Quote</i></a>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div>
+            <h1>Our Company</h1>
+            <p>Irish, family-owned and run company based in Dublin since 1974.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="content-section">
+
+        <!-- Vision & Mission Overlay -->
+        <div class="mv-grid">
+            <div class="mv-card">
+                <div class="mv-icon"><i class="fa-solid fa-eye"></i></div>
+                <h3>Vision Statement</h3>
+                <p>By exceeding customer expectations with superior product and service levels, we aim to become the
+                    Most Recognisable Name in renewable energy in Ireland.</p>
+            </div>
+            <div class="mv-card">
+                <div class="mv-icon"><i class="fa-solid fa-bullseye"></i></div>
+                <h3>Mission Statement</h3>
+                <p>To provide our customers with quality products and a quality service, all at an affordable price,
+                    ensuring a cleaner future for generations to come.</p>
+            </div>
+        </div>
+
+        <!-- Merged Story Section -->
+        <div class="story-block">
+            <div class="story-text">
+                <h2>Our Story</h2>
+                <p>Established in 2009, LVP Renewables Ltd. is part of a family legacy stretching back to 1974. Leisure
+                    Vehicles and Products was established by Jeffrey White.</p>
+                <p>Originally set up to manufacture trailer tents, Jeff quickly found his feet in the field of conveyor
+                    automation in the late 1970s. Working in the manufacturing and robotics business, the directors were
+                    aware of a declining market and in the late 1990s and early 2000s decided to diversify once again.
+                </p>
+                <p>Renewable energy was a big growth area. After a visit to an exhibition in Lyon, France, the Energie
+                    thermodynamic product was discovered.</p>
+            </div>
+            <div class="story-image">
+                <img src="https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777448084/LVP/Warehouse_1_ipohpy.jpg"
+                    alt="LVP Renewables Warehouse">
+            </div>
+        </div>
+
+        <!-- Quote Block -->
+        <div class="quote-box">
+            <i class="fa-solid fa-quote-left"></i>
+            <p class="quote-text">Obtaining the rights to the thermodynamic solar panel was the best decision I made in
+                35 years of business.</p>
+            <span class="quote-author">- Jeff White, Founder</span>
+        </div>
+
+        <div class="story-block reverse">
+            <div class="story-text">
+                <!-- Removed separate header to make it continuous -->
+                <p>Jeff installed a system in his own home to test the product. Around that time, Richard was made
+                    redundant from his own job. Richard saw the efficiency and quality of the product and asked Jeff for
+                    an opportunity to sell it.</p>
+                <p>Since that first trial installation, the company has now installed over 5,000 units. The team
+                    consists of 14 employees, a nationwide distributor network, and an affiliation with some of
+                    Ireland's
+                    top merchants.</p>
+                <p style="font-weight: 500; color: var(--primary);">LVP is now owned and managed by Jeffrey's two sons,
+                    Jonathan and Richard.</p>
+            </div>
+            <div class="story-image">
+                <!-- Using an installation image which relates to the text -->
+                <img src="https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777448463/LVP/roofer_installing_panels_cs76f4.jpg"
+                    alt="LVP Solar Installation Team">
+            </div>
+        </div>
+
+        <!-- Awards / Recognition Mention (Updated) -->
+        <div class="story-block">
+            <div class="story-text">
+                <h2>Recognition</h2>
+                <p>In recent years, the company has expanded its product range into Commercial PV solar solutions. The
+                    company has been a finalist in <strong>The Green Energy Awards</strong> and has been featured on TV
+                    programmes such
+                    as About the House, Ireland AM, and the Today Show.</p>
+            </div>
+            <div class="story-image">
+                <!-- Kept relevant image -->
+                <img src="https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777448098/LVP/Wesley_1_wkhqxb.jpg"
+                    alt="LVP Commercial Projects">
+            </div>
+        </div>
+
+        <!-- Did You Know -->
+        <div class="dyk-banner">
+            <h3>Did you know?</h3>
+            <p>As part of the conservation plan of LVP Renewables, we plant a tree for every solar system we sell. This
+                is our way of offsetting any carbon footprint created by our team visiting your home when we survey and
+                install a solar system.</p>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <!-- Col 1: Logo & About -->
+            <div class="footer-col footer-logo-col">
+                <a href="https://www.lvprenewables.ie">
+                    <img src="https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777448361/LVP/logo-2009_jmfebc.png"
+                        alt="LVP Renewables" style="height: 80px;">
+                </a>
+                <p>Empowering Ireland with sustainable energy solutions since 1974. We specialize in cutting-edge solar
+                    technologies, ensuring energy independence and a greener future for every home. Join the renewable
+                    revolution today and experience the difference with our expert team.
+                </p>
+            </div>
+
+            <!-- Col 2: Contact Info -->
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="contact-info-list">
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>LVP Renewables, Unit D2, North City Business Park, Finglas, Dublin 11. Eircode
+                            D11X497</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+353 (0)1 8643838</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>info@lvprenewables.ie</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Quick Links -->
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links-list">
+                    <li><a href="index.php">Home</a></li>
+                    <li><a href="our-products">Our Products</a></li>
+                    <li><a href="contact">Contact Us</a></li>
+                    <li><a href="terms-and-conditions">Terms and Conditions</a></li>
+                    <li><a href="privacy-policy">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Our Solutions-->
+            <div class="footer-col">
+                <h4>Our Solutions</h4>
+                <ul class="footer-links-list">
+                    <li><a href="residential-solar-pv-grant">Residential Solar</a></li>
+                    <li><a href="commercial-solar-pv-panels">Commercial Solar</a></li>
+                    <li><a href="solar-hot-water-panels">Thermodynamic Hot Water</a></li>
+                    <li><a href="solar-panel-financing">Solar Financing</a></li>
+                    <li><a href="solar-panels-for-home-cost-price-ireland">Solar Panel Prices</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 LVP Renewables Ltd. All Rights Reserved. | <a
+                    href="https://www.linkedin.com/in/jaydipbhalani-jd-seo-infotech/" target="_blank"
+                    rel="noopener noreferrer">Maintained by JD SEO Infotech</a></p>
+            <div class="footer-socials">
+                <a href="https://www.facebook.com/LVPRenewables" class="social-icon"><i
+                        class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://www.linkedin.com/company/lvp-renewables-ltd/" class="social-icon"><i
+                        class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/lvp_renewables/" class="social-icon"><i
+                        class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/353879631715" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <script src="assets/js/script.js?v=<?php echo filemtime('assets/js/script.js'); ?>" defer></script>
+</body>
+
+</html>

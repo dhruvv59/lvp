@@ -1,0 +1,18 @@
+{
+    "models": [
+        {
+            "name": "Manus Ai",
+            "keys": [
+                "YOUR_MANUS_AI_API_KEY"
+            ],
+            "current_key_index": 0
+        },
+        {
+            "name": "google/gemma-4-31b-it:free",
+            "keys": [
+                "YOUR_OPENROUTER_API_KEY"
+            ],
+            "current_key_index": 0
+        }
+    ]
+}

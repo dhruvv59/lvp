@@ -1,0 +1,16 @@
+/**
+ * Admin design tokens — spacing scale & radii (single source).
+ * Import from admin-style.css after :root overrides if needed.
+ */
+:root {
+    --dash-space-1: 0.25rem;
+    --dash-space-2: 0.5rem;
+    --dash-space-3: 0.75rem;
+    --dash-space-4: 1rem;
+    --dash-space-5: 1.25rem;
+    --dash-space-6: 1.5rem;
+    --dash-radius-sm: 8px;
+    --dash-radius-md: 12px;
+    --dash-radius-lg: 16px;
+    --dash-heatmap-min-cell: 20px;
+}

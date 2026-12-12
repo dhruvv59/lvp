@@ -1,0 +1,1046 @@
+<?php require_once 'admin/config.php'; ?>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battery Storage Solutions | LVP Renewables</title>
+    <link rel="canonical" href="https://www.lvprenewables.ie/battery-storage">
+    <meta name="description"
+        content="Maximize your solar investment with advanced battery storage systems from Dyness and Weco. Store energy for 24/7 usage.">
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Battery Storage Solutions | LVP Renewables">
+    <meta property="og:description"
+        content="Maximize your solar investment with advanced battery storage systems from Dyness and Weco. Store energy for 24/7 usage.">
+    <meta property="og:image"
+        content="https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777529382/LVP/img-battery.png">
+    <meta property="og:url" content="https://www.lvprenewables.ie/battery-storage">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LVP Renewables">
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Battery Storage Solutions | LVP Renewables">
+    <meta name="twitter:description"
+        content="Maximize your solar investment with advanced battery storage systems from Dyness and Weco. Store energy for 24/7 usage.">
+    <meta name="twitter:image"
+        content="https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777529382/LVP/img-battery.png">
+
+    <!-- Local SEO Geo Tags -->
+    <meta name="geo.region" content="IE-D" />
+    <meta name="geo.placename" content="Finglas, Dublin 11" />
+    <meta name="geo.position" content="53.4026;-6.3204" />
+    <meta name="ICBM" content="53.4026, -6.3204" />
+
+    <!-- Author Tag -->
+    <meta name="author" content="LVP Renewables">
+
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+    <!-- Preconnect & Preload for PageSpeed Optimization -->
+    <link rel="preconnect" href="https://res.cloudinary.com">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/styles.css?v=<?php echo filemtime('assets/css/styles.css'); ?>">
+    <link rel="stylesheet" href="assets/css/responsive.css?v=<?php echo filemtime('assets/css/responsive.css'); ?>">
+    <link rel="stylesheet" href="assets/css/brochures-update.css">
+    <style>
+        /* tailored header background for this page */
+        .battery-header-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), url('https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777529382/LVP/img-battery.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Re-using and enhancing the tech card styles inline for specific tweaks */
+        .tech-image {
+            background-color: #f8f9fa;
+            /* slightly lighter for cleaner look */
+        }
+
+        .tech-brand {
+            color: var(--lime);
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        /* Standardize page header height/flex if not fully covered in css */
+        .page-header {
+            height: 60vh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+            padding-top: 100px;
+            /* Ensure space below fixed navbar */
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Custom override for the PDF preview in the tech card */
+        .tech-image .brochure-icon-wrapper {
+            height: auto;
+            min-height: 400px;
+            width: 100%;
+            border: none;
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .tech-image .brochure-icon-wrapper canvas {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            max-width: 100%;
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Solar Battery Storage Installation",
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "LVP Renewables"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Ireland"
+      },
+      "description": "Maximize your solar investment with advanced battery storage systems from Dyness and Weco. Store energy for 24/7 usage."
+    }
+    </script>
+
+
+
+
+
+
+    <!-- Start New FAQ Schema -->
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "How much does solar battery storage cost in Ireland?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Solar battery storage in Ireland typically costs between \u20ac3,000 and \u20ac7,000 installed, depending on capacity and brand, with a standard 5kWh battery at the lower end and a larger 10kWh unit toward the higher end. Pricing usually includes integration with a compatible hybrid inverter as part of the overall battery storage solution."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is solar battery storage worth it for Irish homes?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It depends on your household's daily routine. If you're typically out during the day and using most of your electricity in the evening, solar battery storage is well worth it, since it lets you use the power your panels generate at midday rather than exporting it at a lower rate and buying it back later at a higher one."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is there a grant for solar battery storage in Ireland?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Since 6 October 2026, SEAI pays a flat €600 grant towards a home battery of 5kWh or larger. You can claim it alongside the solar PV grant of up to €1,800 in a single application, or on its own if you already have solar panels. Your home must have been built and occupied before 2025, the battery must be installed by an SEAI-registered contractor, and you must receive your SEAI grant offer before work begins. Batteries installed with solar PV on a private home also qualify for 0% VAT."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How long does a solar battery last?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Most home solar batteries are warrantied for around 10 years and rated for several thousand charge cycles, with quality lithium iron phosphate (LFP) batteries commonly lasting 10 to 15 years before performance starts to decline. This is shorter than the 25+ year lifespan of solar panels, so you may need to replace the battery once during your system's lifetime."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I add battery storage to an existing solar panel system?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, battery storage solutions can generally be retrofitted to an existing solar PV system, though your installer will need to confirm your inverter is battery-compatible or recommend a hybrid inverter upgrade. It's slightly more cost-effective to install the battery at the same time as your panels, but adding one later is a straightforward upgrade."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Will solar battery storage keep my home running during a power cut?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Standard grid-connected solar systems automatically shut down during a power outage for safety reasons, so without a battery, your panels won't power your home in a cut. A battery storage solution with backup functionality changes this, allowing it to keep essential appliances like fridges, lights, and routers running when the grid goes down."
+            }
+        }
+    ]
+}
+    </script>
+    <!-- End New FAQ Schema -->
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+</head>
+
+<body>
+
+    <!-- Premium Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <!-- Left: Contact -->
+            <div class="top-bar-left">
+                <div class="contact-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Call Us: <strong>(01) 8643838</strong></span>
+                </div>
+            </div>
+
+            <!-- Right: Actions -->
+            <div class="top-bar-right">
+                <!-- Socials -->
+                <div class="social-icons-top">
+                    <a href="https://www.facebook.com/LVPRenewables"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.linkedin.com/company/lvp-renewables-ltd/"><i
+                            class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/lvp_renewables/"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/353879631715"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+
+                <div class="top-sep"></div>
+
+                <!-- Buttons -->
+                <div class="top-btn-group">
+                    <a href="brochures" class="top-btn btn-glass-dl">
+                        <i class="fa-solid fa-file-arrow-down"></i> Brochure
+                    </a>
+                    <a href="solar-panel-financing" class="top-btn btn-gradient-fin">
+                        Apply Finance
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="https://www.lvprenewables.ie">
+                <img src="https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777448378/LVP/lvp_logo_tai2ku.png"
+                    alt="LVP Renewables">
+            </a>
+        </div>
+        <div class="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <ul class="nav-links">
+            <!-- Mobile Header inside Drawer -->
+            <li class="mobile-only mobile-nav-header">
+                <div class="header-content">
+                    <a href="https://www.lvprenewables.ie">
+                        <img src="https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777448378/LVP/lvp_logo_tai2ku.png"
+                            alt="LVP Logo" class="mobile-drawer-logo">
+                    </a>
+                    <div class="close-menu-btn"><i class="fa-solid fa-xmark"></i></div>
+                </div>
+            </li>
+            <li><a href="https://www.lvprenewables.ie" class="active">Home</a></li>
+            <li class="dropdown">
+                <a href="#">About Us <i class="fa-solid fa-chevron-down dropdown-icon"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="why-us">Why Us?</a></li>
+                    <li><a href="our-company">Our Company</a></li>
+                    <li><a href="how-we-work">How We Work</a></li>
+                    <li><a href="gallery">Gallery</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="our-products">Our Products <i class="fa-solid fa-chevron-down dropdown-icon"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="solar-hot-water-panels">Hot Water</a></li>
+
+                    <li class="dropdown-sub">
+                        <a href="thermodynamic-solar-panels" class="d-flex-between">
+                            <span>Thermodynamic Solar Panels</span>
+                            <i class="fa-solid fa-chevron-right dropdown-sub-icon"></i>
+                        </a>
+                        <ul class="dropdown-sub-menu">
+                            <li><a href="eco-solar-energy">Eco Unit</a></li>
+                            <li><a href="solar-box-unit">Solar Box Unit</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="domestic-pv-solar-panels">Electricity Generation</a></li>
+                    <li class="dropdown-sub">
+                        <a href="photovoltaic-pv-panels" class="d-flex-between">
+                            <span>Photovoltaic &ndash; PV Panels</span>
+                            <i class="fa-solid fa-chevron-right dropdown-sub-icon"></i>
+                        </a>
+                        <ul class="dropdown-sub-menu">
+                            <li><a href="domestic-pv-solar-panels">Domestic PV</a></li>
+                            <li><a href="commercial-solar-pv-panels">Commercial PV</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- <li><a href="thermodynamic-solar-block">Thermodynamic Solar Block</a></li> -->
+                    <li><a href="battery-storage">Battery Storage</a></li>
+                    <li><a href="car-charger">Zappi Car Charger</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#">Grants <i class="fa-solid fa-chevron-down dropdown-icon"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="residential-solar-pv-grant">Residential Solar PV Grant</a></li>
+                    <li><a href="tams-3-grants">TAMS 3 Grants</a></li>
+                    <li><a href="non-domestic-microgen-grant">Non- Domestic Microgen Grant</a></li>
+                    <!--<li><a href="free-solar-panels-in-schools">Free Solar Panels in Schools</a></li>-->
+                </ul>
+            </li>
+
+
+            <li class="dropdown">
+                <a href="#">Residential<i class="fa-solid fa-chevron-down dropdown-icon"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="solar-hot-water-panels">Hot Water</a></li>
+
+                    <li class="dropdown-sub">
+                        <a href="thermodynamic-solar-panels" class="d-flex-between">
+                            <span>Thermodynamic Solar Panels</span>
+                            <i class="fa-solid fa-chevron-right dropdown-sub-icon"></i>
+                        </a>
+                        <ul class="dropdown-sub-menu">
+                            <li><a href="eco-solar-energy">Eco Unit</a></li>
+                            <li><a href="solar-box-unit">Solar Box Unit</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="domestic-pv-solar-panels">Electricity Generation</a></li>
+                    <li class="dropdown-sub">
+                        <a href="photovoltaic-pv-panels" class="d-flex-between">
+                            <span>Photovoltaic &ndash; PV Panels</span>
+                            <i class="fa-solid fa-chevron-right dropdown-sub-icon"></i>
+                        </a>
+                        <ul class="dropdown-sub-menu">
+                            <li><a href="domestic-pv-solar-panels">Domestic PV</a></li>
+                            <li><a href="commercial-solar-pv-panels">Commercial PV</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="residential-case-studies">Residential Case Studies</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#">Commercial <i class="fa-solid fa-chevron-down dropdown-icon"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="commercial-solar-pv-panels">Commercial PV</a></li>
+                    <li><a href="generate-hot-water">Generate Hot Water</a></li>
+                    <li><a href="commercial-case-studies">Commercial Case Studies</a></li>
+                </ul>
+            </li>
+            <li><a href="blog">Blogs</a></li>
+            <li><a href="contact">Contact Us</a></li>
+            <!-- Mobile Extras -->
+            <li class="mobile-only custom-mobile-item">
+                <a href="tel:018643838" class="mobile-phone"><i class="fa-solid fa-phone"></i> (01) 8643838</a>
+            </li>
+            <li class="mobile-only custom-mobile-item">
+                <div class="mobile-btn-group" style="flex-direction: column;">
+                    <!-- Brochure -->
+                    <a href="brochures" class="top-btn btn-glass-dl">
+                        <i class="fa-solid fa-file-arrow-down"></i> Brochure
+                    </a>
+                    <!-- Get a Quote (High Priority) -->
+                    <a href="get-quote" class="mobile-quote-btn pulse-animation" style="margin: 10px 0;">
+                        <i class="fa-solid fa-file-invoice-dollar"></i> Get a Quote
+                    </a>
+                    <!-- Finance -->
+                    <a href="solar-panel-financing" class="top-btn btn-gradient-fin">
+                        Apply for finance
+                    </a>
+                </div>
+            </li>
+        </ul>
+        <a href="get-quote" class="contact-btn">Get a Quote</i></a>
+    </nav>
+
+
+    <!-- Consistent Page Header -->
+    <header class="page-header battery-header-bg">
+        <div>
+            <h1>Battery Storage Solutions</h1>
+            <p>Store your free solar energy and use it when you need it most. 24/7 Power Independence.</p>
+        </div>
+    </header>
+
+    <!-- Intro Section (Similar to Domestic PV) -->
+    <section class="section-padding" style="overflow: hidden;">
+        <div class="container">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 60px;">
+                <div style="flex: 1; min-width: 350px;">
+                    <h4 class="small-label" style="color: var(--lime); margin-bottom: 5px;">24/7 Energy</h4>
+                    <h2 class="section-title modern left-align" style="display: block; margin-bottom: 25px;">
+                        Power Your Home, Day and Night
+                    </h2>
+                    <p style="margin-bottom: 20px; font-size: 1.15rem; color: #444; font-weight: 500;">
+                        Don't let your solar energy go to waste. Store it for the evening with our advanced battery
+                        solutions.
+                    </p>
+                    <p style="margin-bottom: 35px; color: #666; line-height: 1.8;">
+                        <a href="https://www.lvprenewables.ie" style="text-decoration: underline;"> Solar panels</a>
+                        generate maximum energy during the day when many families are out. With a
+                        <strong>battery storage system</strong>, you capture that excess energy instead of sending it
+                        back to the grid. This means you can run your home on <strong>free solar power</strong> even
+                        after the sun goes down, significantly increasing your savings and energy independence.
+                    </p>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <a href="get-quote" class="btn-lime">Get A Quote</a>
+                        <!-- <a href="#products" class="btn-primary">View Products</a> -->
+                    </div>
+                </div>
+                <!-- Visual Side -->
+                <div style="flex: 1; min-width: 350px; position: relative;">
+                    <!-- Decorative Circle Behind Image -->
+                    <div
+                        style="position: absolute; top: -20px; right: -20px; width: 300px; height: 300px; background: rgba(52,152,219,0.05); border-radius: 50%; z-index: -1;">
+                    </div>
+                    <div
+                        style="position: absolute; bottom: -20px; left: -20px; width: 200px; height: 200px; background: rgba(236,94,42,0.05); border-radius: 50%; z-index: -1;">
+                    </div>
+
+                    <!-- We use a relevant image (e.g. Inverter/Battery setup) -->
+                    <img src="https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777448534/LVP/solis-dyness_rdayv8.png"
+                        alt="LVP Renewables Battery Installation Project" class="img-rounded-shadow img-float-anim"
+                        style="width: 100%;">
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- PV Panels with Battery Storage UI Section -->
+    <section class="section-padding" id="pv-battery-storage" style="background-color: #fcfcfc;">
+        <div class="container" style="max-width: 1200px;">
+            <div class="row align-items-center" style="display: flex; flex-wrap: wrap;">
+
+                <!-- Left Column -->
+                <div class="col-md-6" style="padding-right: 40px;">
+                    <div
+                        style="display: inline-block; background-color: #fff0eb; color: #e05530; font-size: 0.75rem; font-weight: 700; padding: 6px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 20px; text-transform: uppercase;">
+                        SEAI Grant
+                    </div>
+                    <h2
+                        style="font-size: 2.8rem; font-weight: 800; color: #1a202c; line-height: 1.2; margin-bottom: 15px; font-family: 'Outfit', sans-serif;">
+                        Grant for Battery
+                    </h2>
+                    <div style="width: 60px; height: 3px; background-color: #e05530; margin-bottom: 30px;"></div>
+
+                    <p style="font-size: 1rem; color: #5a6575; line-height: 1.7; margin-bottom: 20px;">
+                        If you are considering adding battery storage to your solar PV system, you may be eligible for
+                        the new <strong style="color: #2d3748;">SEAI Battery Energy Storage System Grant</strong>.
+                    </p>
+                    <p style="font-size: 1rem; color: #5a6575; line-height: 1.7; margin-bottom: 20px;">
+                        Eligible homeowners can receive a <strong style="color: #2d3748;">flat-rate grant of
+                            &euro;600</strong> towards a home battery storage system with a capacity of 5kWh or larger.
+                        Batteries below 5kWh are not eligible for this grant.
+                    </p>
+                    <p style="font-size: 1rem; color: #5a6575; line-height: 1.7; margin-bottom: 20px;">
+                        A solar battery stores excess electricity generated by your PV panels during the day. You can
+                        then use this stored solar energy in the evening or at night, helping you maximise
+                        self-consumption and reduce your reliance on grid electricity.
+                    </p>
+                    <p style="font-size: 1rem; color: #5a6575; line-height: 1.7; margin-bottom: 30px;">
+                        If you are installing solar PV panels and battery storage together, you can apply for both
+                        grants through a single SEAI application, subject to the scheme rules and your eligibility.
+                    </p>
+                </div>
+
+                <!-- Right Column -->
+                <div class="col-md-6" style="padding-left: 20px;">
+                    <div
+                        style="background: #fff; padding: 50px 40px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.04);">
+                        <h3
+                            style="font-size: 1.2rem; font-weight: 700; color: #1a202c; margin-bottom: 15px; display: flex; align-items: center;">
+                            <i class="fa-solid fa-list-check"
+                                style="color: #e05530; margin-right: 12px; font-size: 1.3rem;"></i> SEAI Battery Grant
+                            Eligibility
+                        </h3>
+                        <p style="font-size: 0.95rem; color: #4a5568; line-height: 1.5; margin-bottom: 25px;">To qualify
+                            for the SEAI battery grant:</p>
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            <li style="margin-bottom: 20px; display: flex; align-items: flex-start;">
+                                <i class="fa-solid fa-check"
+                                    style="color: #e05530; margin-right: 15px; margin-top: 4px; font-size: 0.9rem;"></i>
+                                <span style="font-size: 0.95rem; color: #4a5568; line-height: 1.5;">The battery system
+                                    must be 5kWh or larger.</span>
+                            </li>
+                            <li style="margin-bottom: 20px; display: flex; align-items: flex-start;">
+                                <i class="fa-solid fa-check"
+                                    style="color: #e05530; margin-right: 15px; margin-top: 4px; font-size: 0.9rem;"></i>
+                                <span style="font-size: 0.95rem; color: #4a5568; line-height: 1.5;">The property must
+                                    have an MPRN.</span>
+                            </li>
+                            <li style="margin-bottom: 20px; display: flex; align-items: flex-start;">
+                                <i class="fa-solid fa-check"
+                                    style="color: #e05530; margin-right: 15px; margin-top: 4px; font-size: 0.9rem;"></i>
+                                <span style="font-size: 0.95rem; color: #4a5568; line-height: 1.5;">The home must have
+                                    been built and occupied before 2025.</span>
+                            </li>
+                            <li style="margin-bottom: 20px; display: flex; align-items: flex-start;">
+                                <i class="fa-solid fa-check"
+                                    style="color: #e05530; margin-right: 15px; margin-top: 4px; font-size: 0.9rem;"></i>
+                                <span style="font-size: 0.95rem; color: #4a5568; line-height: 1.5;">The property must
+                                    not have previously received battery grant funding at the same MPRN.</span>
+                            </li>
+                            <li style="margin-bottom: 20px; display: flex; align-items: flex-start;">
+                                <i class="fa-solid fa-check"
+                                    style="color: #e05530; margin-right: 15px; margin-top: 4px; font-size: 0.9rem;"></i>
+                                <span style="font-size: 0.95rem; color: #4a5568; line-height: 1.5;">The battery must be
+                                    installed by an SEAI-registered Solar PV Contractor.</span>
+                            </li>
+                            <li style="display: flex; align-items: flex-start;">
+                                <i class="fa-solid fa-check"
+                                    style="color: #e05530; margin-right: 15px; margin-top: 4px; font-size: 0.9rem;"></i>
+                                <span style="font-size: 0.95rem; color: #4a5568; line-height: 1.5;">You must receive
+                                    your SEAI Grant Offer before the installation work begins.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- Benefits / What You Need to Know -->
+    <section class="section-padding bg-light-gray" style="position: relative;">
+        <!-- Background Pattern -->
+        <div
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.03; background-image: radial-gradient(#000 1px, transparent 1px); background-size: 20px 20px; pointer-events: none;">
+        </div>
+
+        <div class="container" style="position: relative; z-index: 1;">
+            <div style="text-align: center; max-width: 800px; margin: 0 auto 60px;">
+                <h2 class="section-title modern">Why Add Battery Storage?</h2>
+                <p style="font-size: 1.1rem; color: #666;">Transform how you use energy. A battery system is the key to
+                    true energy autonomy.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <!-- Benefit 1 -->
+                <div class="feature-card premium">
+                    <span class="pro-tip-badge">Savings</span>
+                    <i class="fa-solid fa-coins"></i>
+                    <h3>Maximize Self-Consumption</h3>
+                    <p>Use up to 100% of the energy your panels generate. Reduce your reliance on expensive grid
+                        electricity during peak evening hours.</p>
+                </div>
+                <!-- Benefit 2 -->
+                <div class="feature-card premium">
+                    <span class="pro-tip-badge">Security</span>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>Backup Power</h3>
+                    <p>Protect your home from power outages. Our smart battery systems can keep essential appliances
+                        like fridges and lights running when the grid goes down.</p>
+                </div>
+                <!-- Benefit 3 -->
+                <div class="feature-card premium">
+                    <span class="pro-tip-badge">Smart</span>
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <h3>Smart Monitoring</h3>
+                    <p>Track your energy production, storage levels, and consumption in real-time through an intuitive
+                        mobile app. Take control of your power.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase (Refined) -->
+    <section id="products" class="section-padding">
+        <div class="container">
+            <div style="text-align: center; max-width: 800px; margin: 0 auto 60px;">
+                <p class="small-label">Our Technology</p>
+                <h2 class="section-title modern">Premium Storage Solutions</h2>
+                <p style="color: #666; font-size: 1.1rem;">We partner with world-leading manufacturers to bring you
+                    safe, reliable, and high-performance battery storage systems.</p>
+            </div>
+
+            <!-- Product 1: Dyness 5.12kWh -->
+            <div class="tech-card"
+                style="display: flex; flex-wrap: wrap; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.05); margin-bottom: 50px;">
+                <div class="tech-image"
+                    style="flex: 1; min-width: 300px; padding: 40px; display: flex; align-items: center; justify-content: center;">
+                    <!-- Replaced Image with PDF Preview Container -->
+                    <div class="brochure-icon-wrapper" data-pdf-url="assets/pdf/Dyness%20PowerDepot%20H5B.pdf">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                </div>
+                <div class="tech-content" style="flex: 1.2; padding: 50px;">
+                    <span class="tech-brand">Dyness</span>
+                    <h3 style="font-size: 2rem; margin: 10px 0 20px; color: var(--dark);">Dyness 5.12kWh (LFP)</h3>
+                    <p style="color: #666; margin-bottom: 30px; font-size: 1.1rem;">Compact and powerful, perfectly
+                        suited for standard residential solar systems. The Lithium Iron Phosphate chemistry ensures
+                        safety and a long lifespan of over 6,000 cycles.</p>
+
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 30px;">
+                        <div class="feature-point" style="display: flex; gap: 10px; align-items: center;"><i
+                                class="fa-solid fa-check-circle" style="color: var(--lime);"></i> 5.12 kWh Capacity
+                        </div>
+                        <div class="feature-point" style="display: flex; gap: 10px; align-items: center;"><i
+                                class="fa-solid fa-check-circle" style="color: var(--lime);"></i> Scalable Design
+                        </div>
+                        <div class="feature-point" style="display: flex; gap: 10px; align-items: center;"><i
+                                class="fa-solid fa-check-circle" style="color: var(--lime);"></i> 10-Year Warranty</div>
+                        <div class="feature-point" style="display: flex; gap: 10px; align-items: center;"><i
+                                class="fa-solid fa-check-circle" style="color: var(--lime);"></i> Compact Wall Mount
+                        </div>
+                    </div>
+
+                    <a href="assets/pdf/Dyness%20PowerDepot%20H5B.pdf" class="btn-primary" target="_blank">
+                        <i class="fa-solid fa-file-pdf"></i> Download Datasheet
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 2: Dyness 10.24kWh (Reverse Layout) -->
+            <div class="tech-card"
+                style="display: flex; flex-wrap: wrap-reverse; flex-direction: row-reverse; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.05); margin-bottom: 50px;">
+                <div class="tech-image"
+                    style="flex: 1; min-width: 300px; padding: 40px; display: flex; align-items: center; justify-content: center;">
+                    <!-- Replaced Image with PDF Preview Container -->
+                    <div class="brochure-icon-wrapper" data-pdf-url="assets/pdf/Dyness%20Powerbox%20Datasheet.pdf">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                </div>
+                <div class="tech-content" style="flex: 1.2; padding: 50px;">
+                    <span class="tech-brand">Dyness</span>
+                    <h3 style="font-size: 2rem; margin: 10px 0 20px; color: var(--dark);">Dyness 10.24kWh Powerbox</h3>
+                    <p style="color: #666; margin-bottom: 30px; font-size: 1.1rem;">High-capacity storage for larger
+                        homes or higher energy demands. The Powerbox Pro offers deep cycle performance and IP65
+                        protection for versatile installation.</p>
+
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 30px;">
+                        <div class="feature-point" style="display: flex; gap: 10px; align-items: center;"><i
+                                class="fa-solid fa-check-circle" style="color: var(--lime);"></i> 10.24 kWh Capacity
+                        </div>
+                        <div class="feature-point" style="display: flex; gap: 10px; align-items: center;"><i
+                                class="fa-solid fa-check-circle" style="color: var(--lime);"></i> IP65 Indoor/Outdoor
+                        </div>
+                        <div class="feature-point" style="display: flex; gap: 10px; align-items: center;"><i
+                                class="fa-solid fa-check-circle" style="color: var(--lime);"></i> High Efficiency LFP
+                        </div>
+                        <div class="feature-point" style="display: flex; gap: 10px; align-items: center;"><i
+                                class="fa-solid fa-check-circle" style="color: var(--lime);"></i> Smart Monitoring</div>
+                    </div>
+
+                    <a href="assets/pdf/Dyness Powerbox Datasheet.pdf" class="btn-primary" target="_blank">
+                        <i class="fa-solid fa-file-pdf"></i> Download Datasheet
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 3: Weco 5K3 -->
+            <div class="tech-card"
+                style="display: flex; flex-wrap: wrap; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.05);">
+                <div class="tech-image"
+                    style="flex: 1; min-width: 300px; padding: 40px; display: flex; align-items: center; justify-content: center;">
+                    <!-- Replaced Image with PDF Preview Container -->
+                    <div class="brochure-icon-wrapper" data-pdf-url="assets/pdf/Weco-Data-Sheet.pdf">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                </div>
+                <div class="tech-content" style="flex: 1.2; padding: 50px;">
+                    <span class="tech-brand">WeCo</span>
+                    <h3 style="font-size: 2rem; margin: 10px 0 20px; color: var(--dark);">WeCo 5.3kWh Stackable</h3>
+                    <p style="color: #666; margin-bottom: 30px; font-size: 1.1rem;">Advanced dual-voltage technology
+                        allowing for 100% Depth of Discharge. The stackable module design makes it incredibly easy to
+                        expand your system as your needs grow.</p>
+
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 30px;">
+                        <div class="feature-point" style="display: flex; gap: 10px; align-items: center;"><i
+                                class="fa-solid fa-check-circle" style="color: var(--lime);"></i> 5.3 kWh per Module
+                        </div>
+                        <div class="feature-point" style="display: flex; gap: 10px; align-items: center;"><i
+                                class="fa-solid fa-check-circle" style="color: var(--lime);"></i> 100% Depth of
+                            Discharge</div>
+                        <div class="feature-point" style="display: flex; gap: 10px; align-items: center;"><i
+                                class="fa-solid fa-check-circle" style="color: var(--lime);"></i> Dual Voltage (LV/HV)
+                        </div>
+                        <div class="feature-point" style="display: flex; gap: 10px; align-items: center;"><i
+                                class="fa-solid fa-check-circle" style="color: var(--lime);"></i> 7000+ Cycles</div>
+                    </div>
+
+                    <a href="assets/pdf/Weco Data Sheet.pdf" class="btn-primary" target="_blank">
+                        <i class="fa-solid fa-file-pdf"></i> Download Datasheet
+                    </a>
+                </div>
+            </div>
+
+        </div>
+        </div>
+    </section>
+
+    <!-- Start New Visible FAQ Section -->
+    <section class="section-padding bg-light" style="background-color: #f8f9fa; padding: 60px 0;">
+        <div class="container">
+            <div class="section-header text-center" style="margin-bottom: 40px;">
+                <h2 style="font-size: 2.5rem; font-weight: 700; color: #333; margin-bottom: 10px;">Frequently Asked
+                    Questions</h2>
+            </div>
+            <div class="faq-grid" style="max-width: 800px; margin: 0 auto; display: grid; gap: 20px;">
+
+                <div class="faq-item card-white"
+                    style="padding: 25px; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); border: 1px solid rgba(0, 0, 0, 0.05); background: #ffffff;">
+                    <div class="faq-question"
+                        style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.1rem; color: #222;">
+                        How much does solar battery storage cost in Ireland?
+                        <i class="fa-solid fa-plus faq-icon"
+                            style="color: var(--lime); transition: transform 0.3s ease;"></i>
+                    </div>
+                    <div class="faq-answer"
+                        style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; margin-top: 0; color: #666; line-height: 1.6;">
+                        <p style="padding-top: 15px; margin: 0;"><a href="solar-panels-for-home-cost-price-ireland"
+                                style="color:inherit; text-decoration:underline; font-weight:600;">Solar battery storage
+                                in Ireland typically costs</a> between €3,000 and €7,000 installed, depending on
+                            capacity and brand, with a standard 5kWh battery at the lower end and a larger 10kWh unit
+                            toward the higher end. Pricing usually includes integration with a compatible hybrid
+                            inverter as part of the overall battery storage solution.</p>
+                    </div>
+                </div>
+                <div class="faq-item card-white"
+                    style="padding: 25px; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); border: 1px solid rgba(0, 0, 0, 0.05); background: #ffffff;">
+                    <div class="faq-question"
+                        style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.1rem; color: #222;">
+                        Is solar battery storage worth it for Irish homes?
+                        <i class="fa-solid fa-plus faq-icon"
+                            style="color: var(--lime); transition: transform 0.3s ease;"></i>
+                    </div>
+                    <div class="faq-answer"
+                        style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; margin-top: 0; color: #666; line-height: 1.6;">
+                        <p style="padding-top: 15px; margin: 0;">It depends on your household&#039;s daily routine. If
+                            you&#039;re typically out during the day and using most of your electricity in the evening,
+                            solar battery storage is well worth it, since it lets you use the power your panels generate
+                            at midday rather than exporting it at a lower rate and buying it back later at a higher one.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item card-white"
+                    style="padding: 25px; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); border: 1px solid rgba(0, 0, 0, 0.05); background: #ffffff;">
+                    <div class="faq-question"
+                        style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.1rem; color: #222;">
+                        Is there a grant for solar battery storage in Ireland?
+                        <i class="fa-solid fa-plus faq-icon"
+                            style="color: var(--lime); transition: transform 0.3s ease;"></i>
+                    </div>
+                    <div class="faq-answer"
+                        style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; margin-top: 0; color: #666; line-height: 1.6;">
+                        <p style="padding-top: 15px; margin: 0;">Yes. Since 6 October 2026, SEAI pays a flat €600 grant towards a home battery of 5kWh or larger. You can claim it alongside the solar PV grant of up to €1,800 in a single application, or on its own if you already have solar panels. Your home must have been built and occupied before 2025, the battery must be installed by an SEAI-registered contractor, and you must receive your SEAI grant offer before work begins. Batteries installed with solar PV on a private home also qualify for 0% VAT.</p>
+                    </div>
+                </div>
+                <div class="faq-item card-white"
+                    style="padding: 25px; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); border: 1px solid rgba(0, 0, 0, 0.05); background: #ffffff;">
+                    <div class="faq-question"
+                        style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.1rem; color: #222;">
+                        How long does a solar battery last?
+                        <i class="fa-solid fa-plus faq-icon"
+                            style="color: var(--lime); transition: transform 0.3s ease;"></i>
+                    </div>
+                    <div class="faq-answer"
+                        style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; margin-top: 0; color: #666; line-height: 1.6;">
+                        <p style="padding-top: 15px; margin: 0;">Most home solar batteries are warrantied for around 10
+                            years and rated for several thousand charge cycles, with quality lithium iron phosphate
+                            (LFP) batteries commonly lasting 10 to 15 years before performance starts to decline. This
+                            is shorter than the 25+ year lifespan of <a href="photovoltaic-pv-panels"
+                                style="color:inherit; text-decoration:underline;">solar panels</a>, so you may need to
+                            replace the battery once during your system&#039;s lifetime.</p>
+                    </div>
+                </div>
+                <div class="faq-item card-white"
+                    style="padding: 25px; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); border: 1px solid rgba(0, 0, 0, 0.05); background: #ffffff;">
+                    <div class="faq-question"
+                        style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.1rem; color: #222;">
+                        Can I add battery storage to an existing solar panel system?
+                        <i class="fa-solid fa-plus faq-icon"
+                            style="color: var(--lime); transition: transform 0.3s ease;"></i>
+                    </div>
+                    <div class="faq-answer"
+                        style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; margin-top: 0; color: #666; line-height: 1.6;">
+                        <p style="padding-top: 15px; margin: 0;">Yes, battery storage solutions can generally be
+                            retrofitted to an existing <a href="domestic-pv"
+                                style="color:inherit; text-decoration:underline;">solar PV system</a>, though your
+                            installer will need to confirm your inverter is battery-compatible or recommend a hybrid
+                            inverter upgrade. It&#039;s slightly more cost-effective to install the battery at the same
+                            time as your panels, but adding one later is a straightforward upgrade.</p>
+                    </div>
+                </div>
+                <div class="faq-item card-white"
+                    style="padding: 25px; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); border: 1px solid rgba(0, 0, 0, 0.05); background: #ffffff;">
+                    <div class="faq-question"
+                        style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.1rem; color: #222;">
+                        Will solar battery storage keep my home running during a power cut?
+                        <i class="fa-solid fa-plus faq-icon"
+                            style="color: var(--lime); transition: transform 0.3s ease;"></i>
+                    </div>
+                    <div class="faq-answer"
+                        style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; margin-top: 0; color: #666; line-height: 1.6;">
+                        <p style="padding-top: 15px; margin: 0;">Standard grid-connected solar systems automatically
+                            shut down during a power outage for safety reasons, so without a battery, your panels
+                            won&#039;t power your home in a cut. A battery storage solution with backup functionality
+                            changes this, allowing it to keep essential appliances like fridges, lights, and routers
+                            running when the grid goes down.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+            if (typeof window.newFaqInit === "undefined") {
+                window.newFaqInit = true;
+                document.addEventListener("DOMContentLoaded", function () {
+                    document.querySelectorAll(".faq-item").forEach(item => {
+                        let answer = item.querySelector(".faq-answer");
+                        let p = null;
+                        if (!answer) {
+                            p = item.querySelector("p");
+                            if (p) {
+                                answer = document.createElement("div");
+                                answer.className = "faq-answer";
+                                answer.style.maxHeight = "0px";
+                                answer.style.overflow = "hidden";
+                                answer.style.transition = "max-height 0.3s ease-out, opacity 0.3s ease-out";
+                                answer.style.marginTop = "0";
+                                p.parentNode.insertBefore(answer, p);
+                                answer.appendChild(p);
+                                p.style.display = "block";
+                                p.style.paddingTop = "15px";
+                            }
+                        } else {
+                            answer.style.transition = "max-height 0.3s ease-out, opacity 0.3s ease-out";
+                        }
+
+                        let icon = item.querySelector(".faq-icon") || item.querySelector(".fa-chevron-down") || item.querySelector(".fa-plus") || item.querySelector("i");
+                        if (icon && !icon.classList.contains("faq-icon")) {
+                            icon.classList.add("faq-icon");
+                        }
+
+                        item.addEventListener("click", () => {
+                            if (!answer) return;
+                            const isClosed = !answer.style.maxHeight || answer.style.maxHeight === "0px" || answer.style.maxHeight === "0";
+
+                            const parentGrid = item.closest(".faq-grid") || document;
+                            parentGrid.querySelectorAll(".faq-answer").forEach(a => {
+                                a.style.maxHeight = "0px";
+                                a.style.opacity = "0"; // hide securely
+                            });
+                            parentGrid.querySelectorAll(".faq-icon").forEach(i => {
+                                i.classList.remove("fa-minus");
+                                i.classList.add("fa-plus");
+                                i.style.transform = "rotate(0deg)";
+                            });
+
+                            if (isClosed) {
+                                answer.style.display = "block";
+                                answer.style.visibility = "visible";
+                                answer.style.opacity = "1";
+                                answer.style.maxHeight = answer.scrollHeight + 40 + "px";
+                                if (icon) {
+                                    icon.classList.remove("fa-plus");
+                                    icon.classList.add("fa-minus");
+                                    icon.style.transform = "rotate(180deg)";
+                                }
+                            }
+                        });
+                    });
+                });
+            }
+        </script>
+    </section>
+    <!-- End New Visible FAQ Section -->
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <!-- Col 1: Logo & About -->
+            <div class="footer-col footer-logo-col">
+                <a href="https://www.lvprenewables.ie">
+                    <img src="https://res.cloudinary.com/dc9kw1i5z/image/upload/f_auto,q_auto/v1777448361/LVP/logo-2009_jmfebc.png"
+                        alt="LVP Renewables" style="height: 80px;">
+                </a>
+                <p>Empowering Ireland with sustainable energy solutions since 1974. We specialize in cutting-edge solar
+                    technologies, ensuring energy independence and a greener future for every home. Join the renewable
+                    revolution today and experience the difference with our expert team.
+                </p>
+            </div>
+
+            <!-- Col 2: Contact Info -->
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="contact-info-list">
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>LVP Renewables, Unit D2, North City Business Park, Finglas, Dublin 11. Eircode
+                            D11X497</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+353 (0)1 8643838</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>info@lvprenewables.ie</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Quick Links -->
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links-list">
+                    <li><a href="index.php">Home</a></li>
+                    <li><a href="our-products">Our Products</a></li>
+                    <li><a href="contact">Contact Us</a></li>
+                    <li><a href="terms-and-conditions">Terms and Conditions</a></li>
+                    <li><a href="privacy-policy">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Our Solutions-->
+            <div class="footer-col">
+                <h4>Our Solutions</h4>
+                <ul class="footer-links-list">
+                    <li><a href="residential-solar-pv-grant">Residential Solar</a></li>
+                    <li><a href="commercial-solar-pv-panels">Commercial Solar</a></li>
+                    <li><a href="solar-hot-water-panels">Thermodynamic Hot Water</a></li>
+                    <li><a href="solar-panel-financing">Solar Financing</a></li>
+                    <li><a href="solar-panels-for-home-cost-price-ireland">Solar Panel Prices</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 LVP Renewables Ltd. All Rights Reserved. | <a
+                    href="https://www.linkedin.com/in/jaydipbhalani-jd-seo-infotech/" target="_blank"
+                    rel="noopener noreferrer">Maintained by JD SEO Infotech</a></p>
+            <div class="footer-socials">x
+                <a href="https://www.facebook.com/LVPRenewables" class="social-icon"><i
+                        class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://www.linkedin.com/company/lvp-renewables-ltd/" class="social-icon"><i
+                        class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/lvp_renewables/" class="social-icon"><i
+                        class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/353879631715" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="assets/js/script.js?v=<?php echo filemtime('assets/js/script.js'); ?>" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script>
+        // Set worker (Required for PDF.js to work)
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+
+        document.addEventListener("DOMContentLoaded", function () {
+            renderTechCardDatasheets();
+        });
+
+        async function renderTechCardDatasheets() {
+            // Target specific brochure-icon-wrappers that have data-pdf-url
+            const wrappers = document.querySelectorAll('.brochure-icon-wrapper[data-pdf-url]');
+            console.log("Found " + wrappers.length + " datasheet previews to render.");
+
+            for (let wrapper of wrappers) {
+                const pdfUrl = wrapper.getAttribute('data-pdf-url');
+
+                if (pdfUrl) {
+                    console.log("Processing PDF for preview: " + pdfUrl);
+                    try {
+                        wrapper.classList.add('loading');
+                        await renderPdfThumbnail(pdfUrl, wrapper);
+                        // If successful, remove loading class
+                        wrapper.classList.remove('loading');
+                    } catch (e) {
+                        console.error("Could not render thumbnail for", pdfUrl, e);
+                        // Remove loading class even on error
+                        wrapper.classList.remove('loading');
+                    }
+                }
+            }
+        }
+
+        async function renderPdfThumbnail(url, wrapper) {
+            try {
+                // Load PDF
+                const loadingTask = pdfjsLib.getDocument(url);
+                const pdf = await loadingTask.promise;
+
+                // Fetch first page
+                const page = await pdf.getPage(1);
+
+                const canvas = document.createElement('canvas');
+                const context = canvas.getContext('2d');
+
+                // We render at a higher scale for sharpness, then css scales it down
+                // For tech cards, we want quite high res as they are large
+                const desiredWidth = 600;
+                const viewport = page.getViewport({ scale: 1 });
+                const scale = desiredWidth / viewport.width;
+                const scaledViewport = page.getViewport({ scale: scale });
+
+                canvas.height = scaledViewport.height;
+                canvas.width = scaledViewport.width;
+
+                // Style the canvas to fit the container
+                canvas.style.width = '100%';
+                canvas.style.height = 'auto';
+
+                const renderContext = {
+                    canvasContext: context,
+                    viewport: scaledViewport
+                };
+
+                await page.render(renderContext).promise;
+
+                // Add canvas to wrapper
+                wrapper.innerHTML = ''; // Clear icon
+                wrapper.appendChild(canvas);
+                wrapper.classList.add('has-canvas');
+
+            } catch (error) {
+                console.error('Error rendering PDF preview for ' + url, error);
+                // Keep default icon on error
+            }
+        }
+    </script>
+
+
+
+</body>
+
+</html>

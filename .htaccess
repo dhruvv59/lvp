@@ -1,0 +1,419 @@
+Options -MultiViews
+RewriteEngine On
+# Legacy media alias to avoid 404 from old references
+RewriteRule ^roof_4\.jpg$ /assets/images/roof_4.jpg [L,NC]
+
+# Security Headers removed as per user request to restore previous state
+
+# ============================================================
+# ✅ GZIP COMPRESSION
+# ============================================================
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/plain text/html text/xml text/css application/xml application/xhtml+xml application/rss+xml application/javascript application/x-javascript image/svg+xml
+</IfModule>
+
+# ============================================================
+# ✅ BROWSER CACHING (Expires Headers)
+# ============================================================
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/pdf "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/x-javascript "access plus 1 month"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresDefault "access plus 2 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(ico|pdf|jpg|jpeg|png|gif|webp|js|css)$">
+        Header set Cache-Control "max-age=2592000, public"
+    </FilesMatch>
+</IfModule>
+
+# ============================================================
+# ✅ FIX #6: PHP OPcache — speeds up PHP execution significantly
+# ============================================================
+<IfModule mod_php.c>
+    php_flag  opcache.enable            On
+    php_value opcache.memory_consumption 128
+    php_value opcache.max_accelerated_files 4000
+    php_value opcache.revalidate_freq   60
+</IfModule>
+
+
+# ============================================================
+# 🔐 Block direct access to sensitive files
+# ============================================================
+<FilesMatch "^\.env$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Block access to admin/logs directory directly
+<IfModule mod_rewrite.c>
+    Options -MultiViews
+    RewriteRule ^admin/logs/ - [F,L]
+</IfModule>
+
+# Canonical short URL redirects for known aliases
+RewriteRule ^/?contact-us/?$ https://www.lvprenewables.ie/contact [R=301,L]
+RewriteRule ^/?commercial-pv/?$ https://www.lvprenewables.ie/commercial-solar-pv-panels [R=301,L,NC]
+RewriteRule ^/?domestic-pv/?$ https://www.lvprenewables.ie/domestic-pv-solar-panels [R=301,L,NC]
+RewriteRule ^/?hot-water/?$ https://www.lvprenewables.ie/solar-hot-water-panels [R=301,L,NC]
+RewriteRule ^/?eco-unit/?$ https://www.lvprenewables.ie/eco-solar-energy [R=301,L,NC]
+
+# Normalize accidental spaced slug typing to canonical hyphen slugs.
+RewriteRule ^/?commercial[[:space:]]+solar[[:space:]]+pv[[:space:]]+panels/?$ https://www.lvprenewables.ie/commercial-solar-pv-panels [R=301,L,NC]
+RewriteRule ^/?domestic[[:space:]]+pv[[:space:]]+solar[[:space:]]+panels/?$ https://www.lvprenewables.ie/domestic-pv-solar-panels [R=301,L,NC]
+
+# Normalize blog first page to primary archive URL
+RewriteCond %{REQUEST_URI} ^/blog/?$ [NC]
+RewriteCond %{QUERY_STRING} ^page=1$ [NC]
+RewriteRule ^ https://www.lvprenewables.ie/blog? [R=301,L]
+
+# Redirect non-www to www
+RewriteCond %{HTTP_HOST} ^lvprenewables.ie [NC]
+RewriteRule ^(.*)$ https://www.lvprenewables.ie/$1 [L,R=301]
+
+# Redirect legacy sitemap endpoints to canonical sitemap
+RewriteRule ^(page-sitemap\.xml|sitemap_index\.xml)$ https://www.lvprenewables.ie/sitemap\.xml [R=301,L,NC]
+
+# Serve a curated dynamic sitemap endpoint
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+# Redirect /index to homepage
+RewriteCond %{THE_REQUEST} /index [NC]
+RewriteRule ^index$ https://www.lvprenewables.ie/ [L,R=301]
+
+# Subpage → parent 301s (run before trailing-slash normalization)
+RewriteRule ^/?thermodynamic-solar-panels/+1000/?$ https://www.lvprenewables.ie/thermodynamic-solar-panels/ [R=301,L,NC]
+RewriteRule ^/?central-heating/+1000/?$ https://www.lvprenewables.ie/central-heating/ [R=301,L,NC]
+RewriteRule ^/?terms-and-conditions/terms-and-conditions/?$ https://www.lvprenewables.ie/terms-and-conditions [R=301,L,NC]
+RewriteRule ^/?terms-and-conditions/terms-and-conditions-2/?$ https://www.lvprenewables.ie/terms-and-conditions/ [R=301,L,NC]
+RewriteRule ^/?brochures/solar-bos-br/?$ https://www.lvprenewables.ie/brochures/ [R=301,L,NC]
+RewriteRule ^/?brochures/solis-inverter-spec-sheet/?$ https://www.lvprenewables.ie/brochures/ [R=301,L,NC]
+RewriteRule ^/?brochures/solis-3-phase-20kw-inverter-1/?$ https://www.lvprenewables.ie/brochures/ [R=301,L,NC]
+RewriteRule ^/?brochures/recom-390w/?$ https://www.lvprenewables.ie/brochures/ [R=301,L,NC]
+RewriteRule ^/?brochures/q-cell-315w-panel-data-sheet/?$ https://www.lvprenewables.ie/brochures/ [R=301,L,NC]
+RewriteRule ^/?brochures/jinko-430w-n-type-all-black-1/?$ https://www.lvprenewables.ie/brochures/ [R=301,L,NC]
+RewriteRule ^/?brochures/q-cell-340w-panel-data-sheet/?$ https://www.lvprenewables.ie/brochures/ [R=301,L,NC]
+RewriteRule ^/?brochures/amerisolar-data-sheet-mono-perc/?$ https://www.lvprenewables.ie/brochures/ [R=301,L,NC]
+RewriteRule ^/?brochures/longi-300-305w-data-sheet-2/?$ https://www.lvprenewables.ie/brochures/ [R=301,L,NC]
+RewriteRule ^/?brochures/longi-350-watt-panels-2/?$ https://www.lvprenewables.ie/brochures/ [R=301,L,NC]
+RewriteRule ^/?brochures/weco-data-sheet-1/?$ https://www.lvprenewables.ie/brochures/ [R=301,L,NC]
+RewriteRule ^/?brochures/givenergy-hybrid-data-sheet-2/?$ https://www.lvprenewables.ie/brochures/ [R=301,L,NC]
+RewriteRule ^/?brochures/jinko-410w-p-type-1/?$ https://www.lvprenewables.ie/brochures/ [R=301,L,NC]
+RewriteRule ^/?brochures/longi-350-watt-panels/?$ https://www.lvprenewables.ie/brochures/ [R=301,L,NC]
+RewriteRule ^/?brochures/thermodynamic-solar-vs-photovoltaic-solar/?$ https://www.lvprenewables.ie/brochures/ [R=301,L,NC]
+RewriteRule ^/?brochures/give-brochure/?$ https://www.lvprenewables.ie/brochures/ [R=301,L,NC]
+RewriteRule ^/?brochures/02348_richard_white_brochure_givenergy-rev01/?$ https://www.lvprenewables.ie/brochures/ [R=301,L,NC]
+RewriteRule ^/?brochures/solis-hybrid-datasheet-1/?$ https://www.lvprenewables.ie/brochures/ [R=301,L,NC]
+RewriteRule ^/?brochures/01483_richard_white_lvp_brochure-rev04-2/?$ https://www.lvprenewables.ie/brochures/ [R=301,L,NC]
+RewriteRule ^/?residential-solar-pv-grant/5-panels/?$ https://www.lvprenewables.ie/residential-solar-pv-grant/ [R=301,L,NC]
+RewriteRule ^/?generate-hot-water/solar-array-3-jpg/?$ https://www.lvprenewables.ie/generate-hot-water/ [R=301,L,NC]
+RewriteRule ^/?thermodynamic-solar-panels/thermodynamic-solar-panels-3/?$ https://www.lvprenewables.ie/thermodynamic-solar-panels [R=301,L,NC]
+RewriteRule ^/?domestic-pv/domestic-pv-panels/?$ https://www.lvprenewables.ie/domestic-pv-solar-panels [R=301,L,NC]
+RewriteRule ^/?tams-3-grants/woman-man-farmers-feeding-cows-cowshed-1/?$ https://www.lvprenewables.ie/tams-3-grants/ [R=301,L,NC]
+RewriteRule ^/?solar-box-unit/solar-box-to-retrofit-to-existing-cylinder-2/?$ https://www.lvprenewables.ie/solar-box-unit/ [R=301,L,NC]
+
+# FORCE REMOVE TRAILING SLASH (Fixes 500 Error on /contact/)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)/$ /$1 [R=301,L]
+
+# 301 Redirects for Old/Broken URLs
+RewriteRule ^/?news/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?2_6kwh_eco_datasheet/?$ https://www.lvprenewables.ie/eco-unit [R=301,L]
+RewriteRule ^/?testimonials/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?faq/?$ https://www.lvprenewables.ie/contact [R=301,L]
+RewriteRule ^/?faq-items/?$ https://www.lvprenewables.ie/contact [R=301,L]
+RewriteRule ^/?privacypolicy/?$ https://www.lvprenewables.ie/privacy-policy [R=301,L]
+RewriteRule ^/?grants/?$ https://www.lvprenewables.ie/residential-solar-pv-grant [R=301,L]
+# Removed self-redirect loop
+
+RewriteRule ^/?giv-logo/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?tadpole-deaerator/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?stamphandcraftedinireland01-2/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?careers-bookkeeper/?$ https://www.lvprenewables.ie/our-company [R=301,L]
+RewriteRule ^/?training-trips/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?aran-1/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?news-items/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?nationwide-installer/?$ https://www.lvprenewables.ie/why-us [R=301,L]
+RewriteRule ^/?heat-pumps/?$ https://www.lvprenewables.ie/hot-water [R=301,L]
+RewriteRule ^/?facebook/?$ https://www.lvprenewables.ie/ [R=301,L]
+# Loop removed
+# Loop removed
+RewriteRule ^/?aran-3/?$ https://www.lvprenewables.ie/ [R=301,L]
+# Loop removed
+RewriteRule ^/?upcoming-shows/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?ecotop-system/?$ https://www.lvprenewables.ie/eco-unit [R=301,L]
+RewriteRule ^/?little-solar/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?aran-2/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?photo-5/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?aran-5/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?commercial-projects/?$ https://www.lvprenewables.ie/commercial-case-studies [R=301,L]
+RewriteRule ^/?solis-hybrid-datasheet/?$ https://www.lvprenewables.ie/brochures [R=301,L]
+RewriteRule ^/?terms-of-use/?$ https://www.lvprenewables.ie/terms-and-conditions [R=301,L]
+RewriteRule ^/?eco-top-unit/?$ https://www.lvprenewables.ie/eco-unit [R=301,L]
+# Loop removed
+RewriteRule ^/?weco-data-sheet/?$ https://www.lvprenewables.ie/brochures [R=301,L]
+RewriteRule ^/?understanding-part-l/?$ https://www.lvprenewables.ie/why-us [R=301,L]
+RewriteRule ^/?aran-by-night/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?solar-panel-grants/?$ https://www.lvprenewables.ie/residential-solar-pv-grant [R=301,L]
+RewriteRule ^/?maintenance-video-gallery/?$ https://www.lvprenewables.ie/gallery [R=301,L]
+RewriteRule ^/?domestic-hot-water/?$ https://www.lvprenewables.ie/hot-water [R=301,L]
+RewriteRule ^/?solar-panels/domestic-hot-water/?$ https://www.lvprenewables.ie/hot-water [R=301,L]
+RewriteRule ^/?solar-panels-prices/?$ https://www.lvprenewables.ie/get-price [R=301,L]
+RewriteRule ^/?olympus-digital-camera/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?thermo-pv-hybrid/?$ https://www.lvprenewables.ie/thermodynamic-solar-panels [R=301,L]
+# Loop removed
+RewriteRule ^/?surfing-the-web/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?eco-energie-brochure/?$ https://www.lvprenewables.ie/brochures [R=301,L]
+RewriteRule ^/?commercial-hot-water/?$ https://www.lvprenewables.ie/hot-water [R=301,L]
+RewriteRule ^/?heat-pumps-2/?$ https://www.lvprenewables.ie/hot-water [R=301,L]
+RewriteRule ^/?meet-lvp-team/?$ https://www.lvprenewables.ie/our-company [R=301,L]
+RewriteRule ^/?solar-box-applications/?$ https://www.lvprenewables.ie/solar-box-unit [R=301,L]
+RewriteRule ^/?se-homeowners-brochure/?$ https://www.lvprenewables.ie/brochures [R=301,L]
+RewriteRule ^/?erp-v-png/?$ https://www.lvprenewables.ie/ [R=301,L]
+# Loop removed
+# Loop removed
+RewriteRule ^/?wicklow-install-reworked/?$ https://www.lvprenewables.ie/gallery [R=301,L]
+RewriteRule ^/?solar-pv-page/?$ https://www.lvprenewables.ie/photovoltaic-pv-panels [R=301,L]
+# Loop removed
+# Loop removed
+RewriteRule ^/?valkpitched-en-web/?$ https://www.lvprenewables.ie/brochures [R=301,L]
+RewriteRule ^/?thermodynamic-solar-technology/?$ https://www.lvprenewables.ie/thermodynamic-solar-panels [R=301,L]
+RewriteRule ^/?salus-heating-controls/?$ https://www.lvprenewables.ie/hot-water [R=301,L]
+RewriteRule ^/?explaining-hri-grant-use/?$ https://www.lvprenewables.ie/residential-solar-pv-grant [R=301,L]
+RewriteRule ^/?pylontech-battery-spec-sheet/?$ https://www.lvprenewables.ie/brochures [R=301,L]
+RewriteRule ^/?solar-panels-pros-cons/?$ https://www.lvprenewables.ie/photovoltaic-pv-panels [R=301,L]
+RewriteRule ^/?jinko-410w-p-type/?$ https://www.lvprenewables.ie/our-products [R=301,L]
+RewriteRule ^/?5-advantages-solar-panels/?$ https://www.lvprenewables.ie/photovoltaic-pv-panels [R=301,L]
+RewriteRule ^/?energie-logo-without-text/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?setup-bubble-1-png/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?tech-bubble-1-png/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?thermodynamic-solar-panels-work/?$ https://www.lvprenewables.ie/thermodynamic-solar-panels [R=301,L]
+RewriteRule ^/?solar-system-for-home/?$ https://www.lvprenewables.ie/domestic-pv [R=301,L]
+RewriteRule ^/?radiators-not-heating-up/?$ https://www.lvprenewables.ie/contact [R=301,L]
+RewriteRule ^/?lr6-60pb-280-300w/?$ https://www.lvprenewables.ie/our-products [R=301,L]
+# Loop removed
+RewriteRule ^/?solar-water-heating-systems/?$ https://www.lvprenewables.ie/hot-water [R=301,L]
+RewriteRule ^/?boiler-plus-compliant-png/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?chat-bubble-1-png/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?30-minute-solar-consultation/?$ https://www.lvprenewables.ie/contact [R=301,L]
+RewriteRule ^/?thermodynamic-solar-panels-better/?$ https://www.lvprenewables.ie/thermodynamic-solar-panels [R=301,L]
+RewriteRule ^/?info-bubble-1-png/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?alternative-house-heating-systems/?$ https://www.lvprenewables.ie/thermodynamic-solar-panels [R=301,L]
+RewriteRule ^/?alternative-water-heating-solutions/?$ https://www.lvprenewables.ie/hot-water [R=301,L]
+RewriteRule ^/?our-new-build-solutions/?$ https://www.lvprenewables.ie/domestic-pv [R=301,L]
+RewriteRule ^/?suitable-for-glamping-pods/?$ https://www.lvprenewables.ie/commercial-solar-pv-panels [R=301,L]
+RewriteRule ^/?save-money-thermodynamic-solar-panels/?$ https://www.lvprenewables.ie/thermodynamic-solar-panels [R=301,L]
+RewriteRule ^/?large-range-of-heat-pumps/?$ https://www.lvprenewables.ie/hot-water [R=301,L]
+RewriteRule ^/?solis-3-phase-20kw-inverter/?$ https://www.lvprenewables.ie/our-products [R=301,L]
+RewriteRule ^/?solar-panels-some-interesting-facts/?$ https://www.lvprenewables.ie/photovoltaic-pv-panels [R=301,L]
+RewriteRule ^/?thermodynamic-solar-pv-case-study/?$ https://www.lvprenewables.ie/commercial-case-studies [R=301,L]
+RewriteRule ^/?pv-par-l-case-study/?$ https://www.lvprenewables.ie/residential-case-studies [R=301,L]
+RewriteRule ^/?how-thermodynamic-solar-panels-work/?$ https://www.lvprenewables.ie/thermodynamic-solar-panels [R=301,L]
+RewriteRule ^/?ecosystem-for-a-full-retrofit/?$ https://www.lvprenewables.ie/domestic-pv [R=301,L]
+RewriteRule ^/?valkcanopy-greenhouse-floating-en-web/?$ https://www.lvprenewables.ie/brochures [R=301,L]
+RewriteRule ^/?understanding-solar-power-in-ireland/?$ https://www.lvprenewables.ie/photovoltaic-pv-panels [R=301,L]
+RewriteRule ^/?givenergy-hybrid-data-sheet-1/?$ https://www.lvprenewables.ie/brochures [R=301,L]
+RewriteRule ^/?benefits-air-water-heat-pumps/?$ https://www.lvprenewables.ie/hot-water [R=301,L]
+RewriteRule ^/?solar-box-get-thermodynamic-system/?$ https://www.lvprenewables.ie/solar-box-unit [R=301,L]
+RewriteRule ^/?air-to-water-heat-pumps/?$ https://www.lvprenewables.ie/hot-water [R=301,L]
+RewriteRule ^/?top-10-benefits-using-solar-panels/?$ https://www.lvprenewables.ie/photovoltaic-pv-panels [R=301,L]
+RewriteRule ^/?jinko-430w-n-type-all-black/?$ https://www.lvprenewables.ie/our-products [R=301,L]
+RewriteRule ^/?our-company/glossary-of-solar-terms/?$ https://www.lvprenewables.ie/our-company [R=301,L]
+RewriteRule ^/?when-your-radiators-not-heating-up/?$ https://www.lvprenewables.ie/contact [R=301,L]
+RewriteRule ^/?solar-system-for-home-in-dublin/?$ https://www.lvprenewables.ie/domestic-pv [R=301,L]
+RewriteRule ^/?solar-photovoltaic-panels-vs-thermodynamic-solar/?$ https://www.lvprenewables.ie/thermodynamic-solar-panels [R=301,L]
+RewriteRule ^/?nursing-home-application-for-1000l-cylinder/?$ https://www.lvprenewables.ie/commercial-solar-pv-panels [R=301,L]
+RewriteRule ^/?solar-panels-heating-domestic-hot-water/?$ https://www.lvprenewables.ie/hot-water [R=301,L]
+RewriteRule ^/?heat-genius-save-money-smart-heating/?$ https://www.lvprenewables.ie/hot-water [R=301,L]
+RewriteRule ^/?purchase-quality-conveyor-rollers-and-idlers/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?suitable-for-farm-applications-ip25-rated/?$ https://www.lvprenewables.ie/commercial-solar-pv-panels [R=301,L]
+RewriteRule ^/?investing-in-solar-panels-in-ireland/?$ https://www.lvprenewables.ie/solar-panel-financing [R=301,L]
+RewriteRule ^/?heat-genius-next-generation-central-heating-controls/?$ https://www.lvprenewables.ie/hot-water [R=301,L]
+RewriteRule ^/?discover-the-environmental-benefits-of-thermodynamic-panels/?$ https://www.lvprenewables.ie/thermodynamic-solar-panels [R=301,L]
+RewriteRule ^/?an-introduction-to-lvp-renewables-ltd-1/?$ https://www.lvprenewables.ie/our-company [R=301,L]
+RewriteRule ^/?discussing-solar-panel-maintenance-costs-in-ireland/?$ https://www.lvprenewables.ie/contact [R=301,L]
+RewriteRule ^/?benefits-of-air-to-water-heat-pumps/?$ https://www.lvprenewables.ie/hot-water [R=301,L]
+RewriteRule ^/?want-to-invest-in-infrared-heating-panels/?$ https://www.lvprenewables.ie/thermodynamic-solar-panels [R=301,L]
+RewriteRule ^/?trying-to-find-solar-panels-for-sale/?$ https://www.lvprenewables.ie/get-price [R=301,L]
+RewriteRule ^/?thermodynamic-solar-panels-hot-water-year-round/?$ https://www.lvprenewables.ie/thermodynamic-solar-panels [R=301,L]
+RewriteRule ^/?solar-box-to-retrofit-to-existing-cylinder/?$ https://www.lvprenewables.ie/solar-box-unit [R=301,L]
+RewriteRule ^/?ways-you-can-help-reduce-your-water-bill/?$ https://www.lvprenewables.ie/hot-water [R=301,L]
+RewriteRule ^/?exploring-the-factors-that-influence-solar-panel-costs/?$ https://www.lvprenewables.ie/get-price [R=301,L]
+RewriteRule ^/?lvp-renewables-photovoltaic-panels-in-off-grid-applications/?$ https://www.lvprenewables.ie/commercial-solar-pv-panels [R=301,L]
+RewriteRule ^/?searching-for-a-career-in-the-renewables-industry/?$ https://www.lvprenewables.ie/our-company [R=301,L]
+RewriteRule ^/?lvp-solar-panels-meet-part-l-building-regs/?$ https://www.lvprenewables.ie/why-us [R=301,L]
+RewriteRule ^/?solar-box-to-retrofit-to-existing-cylinder-new/?$ https://www.lvprenewables.ie/solar-box-unit [R=301,L]
+RewriteRule ^/?panel-can-be-east-west-or-south-facing/?$ https://www.lvprenewables.ie/photovoltaic-pv-panels [R=301,L]
+RewriteRule ^/?solar-panels-lvp-renewables-rte-about-the-house/?$ https://www.lvprenewables.ie/gallery [R=301,L]
+RewriteRule ^/?our-articles/?$ https://www.lvprenewables.ie/ [R=301,L]
+RewriteRule ^/?lvp-renewables-training-trip-to-portugal-with-our-distributors/?$ https://www.lvprenewables.ie/gallery [R=301,L]
+RewriteRule ^/?thermodynamic-solar-panels/the-pipes-can-be-neatly-hidden-under-the-panel/?$ https://www.lvprenewables.ie/thermodynamic-solar-panels [R=301,L]
+RewriteRule ^/?benefits-air-water-heat-pumps/benefits-of-air-to-water-heat-pumps-2/?$ https://www.lvprenewables.ie/hot-water [R=301,L]
+
+# ===========================================
+# 301 Redirect Rules for lvprenewables.ie
+# ===========================================
+
+RewriteRule ^/?how-to-build-a-self-sustaining-home-with-solar-power/?$ /solar-installation-in-ireland-how-it-works-and-whats-involved [R=301,L]
+RewriteRule ^/?home/?$ / [R=301,L]
+RewriteRule ^/?comments/feed/?$ /trying-to-source-domestic-solar-panels-in-ireland [R=301,L]
+RewriteRule ^/?quick-guide-on-price/?$ /get-price [R=301,L]
+RewriteRule ^/?solar-new-builds/?$ /solar-installation-in-ireland-how-it-works-and-whats-involved [R=301,L]
+RewriteRule ^/?benefits-thermodynamic-solar-panels/?$ /thermodynamic-solar-panels [R=301,L]
+RewriteCond %{QUERY_STRING} ^utm_source=rss\&utm_medium=rss\&utm_campaign=domestic\-solar\-panels\-for\-your\-property$
+RewriteRule ^/?domestic\-solar\-panels\-for\-your\-property/?$ /domestic-pv-solar-panels [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^wmode=opaque\&controls=1$
+RewriteRule ^/?assets/content/v/a8fd172456d57c15\.mp4$ / [R=301,L,QSD]
+RewriteRule ^/?wp-content/uploads/.*$ / [R=301,L]
+RewriteRule ^/?get-/?$ / [R=301,L]
+RewriteRule ^/?interested-in-pv-solar-panels-in-ireland/?$ /interested-in-solar-photovoltaic-panels [R=301,L]
+RewriteRule ^/?tag/explaining-the-hri-grant-and-how-you-could-use-it/feed/?$ /solar-panel-grants-incentives-ireland [R=301,L]
+RewriteRule ^/?heat-genius/?$ /solar-hot-water-panels [R=301,L]
+RewriteCond %{QUERY_STRING} ^attachment_id=2599$
+RewriteRule ^/?feed/?$ / [R=301,L,QSD]
+RewriteRule ^/?our-articles/are-you-interested-in-finding-out-about-domestic-solar-panels/?$ /are-you-interested-in-finding-out-about-domestic-solar-panels [R=301,L]
+RewriteRule ^/?tag/how-solar-panels-prices-in-ireland-differ-by-system-size-and-type/?$ /cost-of-solar-panels-ireland [R=301,L]
+RewriteRule ^/?how-many-solar-panels-are-required-for-an-irish-home-in-2026/?$ /how-many-solar-panels-irish-home [R=301,L]
+RewriteRule ^/?tag/why-you-should-choose-infrared-heating-panels-over-traditional-heating-systems/?$ /why-you-should-choose-infrared-heating-panels-over-traditional-heating-systems [R=301,L]
+RewriteRule ^/?domestic-solar-panels-for-your-property/?$ /domestic-pv-solar-panels [R=301,L]
+RewriteCond %{QUERY_STRING} ^trk=organization_guest_main\-feed\-card\-text$
+RewriteRule ^/?news/page/2/?$ / [R=301,L,QSD]
+RewriteRule ^/?solar-panels-Ireland-/?$ /solar-panels-ireland [R=301,L]
+RewriteRule ^/?support-bubble-1-png/?$ / [R=301,L]
+RewriteRule ^/?the-benefits-of-using-solar-power-in-ireland/?$ /solar-panels-hot-water-electricity-benefits [R=301,L]
+RewriteRule ^/?thermodynamic-panels-posts/?$ /thermodynamic-solar-panels [R=301,L]
+RewriteRule ^/?products/domestic-hot-water/?$ /solar-hot-water-panels [R=301,L]
+RewriteRule ^/?solar-panel/?$ /pv-solar-panels [R=301,L]
+RewriteRule ^/?tag/discussing-the-suitability-of-solar-panels-for-irelands-weather/?$ /considering-solar-installation-in-ireland [R=301,L]
+RewriteRule ^/?tag/why-new-homeowners-should-install-a-full-solar-system-before-settling-in/?$ /why-new-homeowners-should-install-a-full-solar-system-before-settling-in [R=301,L]
+RewriteRule ^/?how-to-future-proof-your-home-with-solar-power/?$ /future-of-solar-energy-ireland-2026 [R=301,L]
+RewriteRule ^/?products/central-heating/?$ /central-heating [R=301,L]
+RewriteRule ^/?radiators-not-heating/?$ /central-heating [R=301,L]
+RewriteRule ^/?our-energie-solar-products-are-awarded-a-certificate-of-excellence-in-the-uk/?$ / [R=301,L]
+RewriteRule ^/?tag/powering-education-how-solar-panels-can-save-schools-money/?$ /powering-education-how-solar-panels-can-save-schools-money [R=301,L]
+RewriteRule ^/?thermodynamic-solar-panels-work/feed/?$ /thermodynamic-solar-panels [R=301,L]
+RewriteRule ^/?alternative-heating-solutions-in-ireland/?$ /thermodynamic-vs-photovoltaic-solar-panels [R=301,L]
+RewriteRule ^/?investing-in-solar-panels-in-ireland/page/2/?$ /our-products [R=301,L]
+RewriteRule ^/?thermodynamic-solar-block-2/?$ /learn-more-about-how-solar-panels-can-save-you-money [R=301,L]
+RewriteCond %{QUERY_STRING} ^trk=organization_guest_main\-feed\-card\-text$
+RewriteRule ^/?news/page/4/?$ /blog [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^trk=organization_guest_main\-feed\-card\-text$
+RewriteRule ^/?news/page/3/?$ /blog [R=301,L,QSD]
+RewriteRule ^/?benefits-of-having-e-commerce-conveyor-units/?$ /commercial-solar-pv-panels [R=301,L]
+RewriteRule ^/?tag/top-5-benefits-of-energie-solar-panel-systems/feed/?$ /top-5-benefits-of-energie-solar-panel-systems [R=301,L]
+RewriteRule ^/?our-articles/are-you-searching-for-ways-to-save-on-your-energy-bills/?$ /are-you-searching-for-ways-to-save-on-your-energy-bills/ [R=301,L]
+RewriteRule ^/?news/page/8/?$ /blog [R=301,L]
+RewriteRule ^/?eco-top-unit/ecotop-classe-energetica/?$ /eco-solar-energy [R=301,L]
+RewriteRule ^/?solar-panel-grants/solar-panel-grants-2/?$ /residential-solar-pv-grant [R=301,L]
+RewriteCond %{QUERY_STRING} ^trk=organization_guest_main\-feed\-card\-text$
+RewriteRule ^/?news/page/5/?$ /blog [R=301,L,QSD]
+RewriteRule ^/?news/page/7/?$ /blog [R=301,L]
+RewriteRule ^/?upcoming-shows/attachment/1687463856626/?$ / [R=301,L]
+RewriteRule ^/?news-items/page/7/?$ /blog [R=301,L]
+RewriteRule ^/?tag/comparing-photovoltaic-panels-with-other-renewable-energy-sources/?$ /photovoltaic-pv-panels [R=301,L]
+RewriteRule ^/?tag/a-step-by-step-guide-to-solar-panel-installation/?$ /planning-permission-solar-panels-ireland-2026 [R=301,L]
+RewriteRule ^/?tag/solar-installation-in-ireland-how-it-works-and-whats-involved/?$ /solar-panel-installers-ireland-warranties-you-should-expect [R=301,L]
+RewriteRule ^/?pv-panels/valkfield-single-row/?$ /photovoltaic-pv-panels [R=301,L]
+RewriteRule ^/?tag/essential-maintenance-tips-for-home-solar-energy-systems/?$ /best-time-install-solar-panels-ireland [R=301,L]
+RewriteRule ^/?tag/how-solar-installation-contributes-to-a-sustainable-future/?$ /how-solar-installation-contributes-to-a-sustainable-future [R=301,L]
+RewriteRule ^/?tag/photovoltaic-panels-in-off-grid-applications/?$ /photovoltaic-pv-panels [R=301,L]
+RewriteRule ^/?our-articles/do-you-need-domestic-solar-panel-installation-in-dublin/?$ /do-you-need-domestic-solar-panel-installation-in-dublin [R=301,L]
+RewriteRule ^/?news-items/page/9/?$ /blog [R=301,L]
+RewriteRule ^/?news-items/page/6/?$ /blog [R=301,L]
+RewriteRule ^/?news/page/6/?$ /blog [R=301,L]
+RewriteRule ^/?our-articles/trying-to-compare-pv-solar-panel-prices-in-your-area/?$ /trying-to-compare-pv-solar-panel-prices-in-your-area [R=301,L]
+RewriteRule ^/?pv-solar-panels/pv-solar-panels-3/?$ /photovoltaic-pv-panels [R=301,L]
+RewriteRule ^/?news-items/page/8/?$ /blog [R=301,L]
+RewriteRule ^/?m/heat-pumps/?$ /solar-hot-water-panels [R=301,L]
+RewriteCond %{QUERY_STRING} ^trk=public_post_main\-feed\-card\-text$
+RewriteRule ^/?news/page/8/?$ /blog [R=301,L,QSD]
+RewriteRule ^/?tag/how-community-solar-projects-help-irelands-renewable-energy-future/?$ /how-community-solar-projects-help-irelands-renewable-energy-future [R=301,L]
+RewriteRule ^/?our-articles/trying-to-compare-pv-solar-panel-prices-in-your-area/page/2/?$ /trying-to-compare-pv-solar-panel-prices-in-your-area [R=301,L]
+RewriteRule ^/?tag/explore-the-versatility-of-thermodynamic-panels-beyond-residential-applications/?$ /explore-the-versatility-of-thermodynamic-panels-beyond-residential-applications [R=301,L]
+RewriteRule ^/?solar-panels-ireland-cost/.So/?$ /solar-panels-ireland-cost [R=301,L]
+RewriteCond %{QUERY_STRING} ^trk=organization_guest_main\-feed\-card\-text$
+RewriteRule ^/?news/page/7/?$ /blog [R=301,L,QSD]
+RewriteRule ^/?solar-panels-prices/solar-panels-prices-2/?$ /get-price [R=301,L]
+RewriteRule ^/?save-money-thermodynamic-solar-panels/feed/?$ /thermodynamic-solar-panels [R=301,L]
+RewriteRule ^/?our-articles/searching-for-affordable-solar-panels-for-sale/?$ /searching-for-affordable-solar-panels-for-sale [R=301,L]
+RewriteCond %{QUERY_STRING} ^trk=public_post_main\-feed\-card\-text$
+RewriteRule ^/?news/page/7/?$ /blog [R=301,L,QSD]
+RewriteRule ^/?home/calendly-example/?$ / [R=301,L]
+RewriteRule ^/?author/adminren/page/2/?$ / [R=301,L]
+RewriteRule ^/?solar-panels-ireland-cost//1000/?$ /solar-panels-ireland-cost [R=301,L]
+RewriteRule ^/?checkout/feed/?$ /get-price [R=301,L]
+RewriteRule ^/?tag/is-going-solar-worth-the-investment-exploring-the-benefits-of-solar-panels/?$ /could-you-benefit-from-solar-panels-for-hot-water-and-electricity [R=301,L]
+RewriteRule ^/?our-articles/want-to-buy-solar-panels-in-ireland/?$ /best-time-install-solar-panels-ireland [R=301,L]
+RewriteRule ^/?domestic-hot-water-heat-pumps/domestic-hot-water-heatpump-2/?$ /domestic-pv-solar-panels [R=301,L]
+RewriteRule ^/?our-articles/need-a-company-that-has-experience-in-installing-solar-panels-in-ireland/?$ /need-a-company-that-has-experience-in-installing-solar-panels-in-ireland [R=301,L]
+RewriteRule ^/?product-category/pv-solar/?$ /photovoltaic-pv-panels [R=301,L]
+RewriteRule ^/?pv-panels//1000/?$ /photovoltaic-pv-panels [R=301,L]
+RewriteRule ^/?products/the-solar-box/?$ /the-solar-box [R=301,L]
+RewriteRule ^/?pv-solar-panels/pv-solar-panels/?$ /pv-solar-panels [R=301,L]
+RewriteCond %{QUERY_STRING} ^trk=organization_guest_main\-feed\-card\-text$
+RewriteRule ^/?news/page/6/?$ /blog [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^trk=public_post_main\-feed\-card\-text$
+RewriteRule ^/?news/page/6/?$ /blog [R=301,L,QSD]
+RewriteRule ^/?slide/solar/?$ / [R=301,L]
+RewriteRule ^/?news/page/2/?$ /blog [R=301,L]
+RewriteRule ^/?wp-content/uploads/2021/08/Solis-Inverter-Spec-Sheet\.pdf/?$ / [R=301,L]
+RewriteRule ^/?solar-photovoltaic-panels-vs-thermodynamic-solar/1000/?$ /thermodynamic-solar-panels [R=301,L]
+RewriteRule ^/?author/jaydipbhalani/?$ / [R=301,L]
+RewriteRule ^/?home-draft/calendly-example/?$ / [R=301,L]
+
+# PDF & Upload Redirects
+# 1. Case Studies
+RewriteRule ^/?wp-content/uploads/.*case-study.*\.pdf$ https://www.lvprenewables.ie/residential-case-studies [R=301,L]
+
+# 2. Brochures & Datasheets
+RewriteRule ^/?wp-content/uploads/.*(brochure|datasheet|sheet|panel|inverter).*\.pdf$ https://www.lvprenewables.ie/brochures [R=301,L]
+
+# 3. Catch-all for other PDFs/Uploads (Default to Brochures if not matched above)
+RewriteRule ^/?wp-content/uploads/.*\.pdf$ https://www.lvprenewables.ie/brochures [R=301,L]
+
+# FAQ & Blog Redirects
+RewriteRule ^/?faq-items/.*$ https://www.lvprenewables.ie/contact [R=301,L]
+RewriteRule ^/?lvp-solar-panels-featured-on-today-show.*$ https://www.lvprenewables.ie/our-company [R=301,L]
+
+
+
+# 1. Handle HTML Extension Removal (Redirect external .html to clean URL)
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# 2. Handle Extensionless HTML Files
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+# 2.5 Handle direct .html requests (if any)
+# No special routing needed, let apache serve them naturally
+
+# 3. Handle PHP Extension Removal (Redirect external .php to clean URL)
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.php[\s?] [NC]
+RewriteCond %{REQUEST_URI} !/admin/ [NC]
+RewriteCond %{REQUEST_URI} !/chatbot-admin/ [NC]
+RewriteCond %{REQUEST_URI} !submit-chatbot\.php [NC]
+RewriteCond %{REQUEST_URI} !chatbot\.php [NC]
+RewriteCond %{REQUEST_URI} !track\.php [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# 4. Handle Extensionless PHP Files
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+)$ $1.php [L]
+
+# 5. Blog Post Routing (Catch-All for Slugs)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([\w-]+)/?$ view-post.php?slug=$1 [L,QSA]

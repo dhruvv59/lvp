@@ -1,0 +1,45 @@
+# ==========================================
+# Credentials & Secret Configuration Files
+# ==========================================
+admin/config.php
+admin/config-enterpryze.php
+chatbot-admin/config.php
+admin/data/ai_settings.json
+api/google-sheets-webhook.php
+.env
+.env.*
+
+# ==========================================
+# Logs & Cached OAuth Tokens (PII / OTPs)
+# ==========================================
+admin/logs/*
+!admin/logs/.htaccess
+api/webhook_debug.log
+*.log
+
+# ==========================================
+# User Uploads & Generated Media
+# ==========================================
+uploads/
+assets/uploads/
+
+# ==========================================
+# Temporary, Scratch & Backup Files
+# ==========================================
+scratch/
+temp/
+*.tmp
+*.bak
+*.sql
+*.zip
+*.tar.gz
+
+# ==========================================
+# Dependencies, IDE & OS Files
+# ==========================================
+vendor/
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
